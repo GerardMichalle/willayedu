@@ -310,7 +310,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   asistencia: () => [
     {
-      text: 'Piensa en la entrada de las 7:30. El estudiante pasa su tarjeta por el lector (o el personal escanea el código QR de su credencial con el celular) y Willay registra la hora al instante.',
+      text: 'Piensa en la entrada de las 7:30. El usuario pasa su tarjeta por el lector (o el personal escanea el código QR de su credencial con el celular) y Willay registra la hora al instante.',
     },
     {
       text: 'Según los turnos que defina tu institución, lo marca como puntual o tardanza, y los apoderados y tu equipo lo ven en la plataforma de inmediato. Sin planillas ni digitar después.',
@@ -324,7 +324,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   alertas: () => [
     {
-      text: 'Cuando el estudiante ingresa o sale, el apoderado recibe el aviso dentro de Willay. Si usa la app Android y activa las notificaciones, le llega también al celular, como cualquier mensaje.',
+      text: 'Cuando el usuario ingresa o sale, el apoderado recibe el aviso dentro de Willay. Si usa la app Android y activa las notificaciones, le llega también al celular, como cualquier mensaje.',
     },
     {
       text: 'Lo mismo pasa con un comunicado nuevo y, si el módulo de libretas está activo, cuando se publica una libreta.',
@@ -361,7 +361,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   reportes: () => [
     {
-      text: 'El padrón de estudiantes y los registros de asistencia se exportan a Excel en segundos, listos para compartir con dirección. Además, en el panel ves indicadores en tiempo real, como la asistencia del día.',
+      text: 'El padrón de usuarios y los registros de asistencia se exportan a Excel en segundos, listos para compartir con dirección. Además, en el panel ves indicadores en tiempo real, como la asistencia del día.',
       quickReplies: [
         q('asistencia', 'Asistencia', 'Cuéntame sobre la asistencia'),
         q('libretas', 'Notas y libretas', 'Cuéntame sobre las notas y libretas'),
@@ -385,7 +385,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   access: () => [
     {
-      text: 'En Willay no hay registro público: tu institución educativa es la que crea tu cuenta, sea de familia, docente o estudiante.',
+      text: 'En Willay no hay registro público: tu institución es la que crea tu cuenta, para cualquier usuario, sea familia, docente o personal.',
     },
     {
       text: 'Si ya tienes tus datos, ingresa desde el navegador del celular, tablet o computadora, o con la app Android. Si todavía no los tienes, pídelos en tu institución.',
@@ -405,7 +405,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
       text: 'Los datos son de tu institución: ella es la titular del banco de datos y Willay solo los procesa por encargo suyo, bajo la Ley N.° 29733. No se usan para publicidad ni se venden.',
     },
     {
-      text: 'Y cada perfil (dirección, docentes, estudiantes, apoderados y administración) accede solo a lo que le corresponde. Además, el administrador puede ver en Actividad quién hizo cada cambio en su institución.',
+      text: 'Y cada perfil (dirección, docentes, usuarios, apoderados y administración) accede solo a lo que le corresponde. Además, el administrador puede ver en Actividad quién hizo cada cambio en su institución.',
       links: [{ label: 'Política de privacidad', href: '/politica-de-privacidad', external: true }],
       quickReplies: [q('demo', 'Ver una demostración', 'Quiero ver una demostración'), q('human', 'Hablar con el equipo')],
     },
@@ -427,10 +427,10 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   start: () => [
     {
-      text: 'Primero activamos contigo los módulos que tu institución necesita y cargamos tus aulas, estudiantes, docentes y apoderados, y la matrícula se puede importar masivamente desde Excel, sin digitar uno por uno.',
+      text: 'Primero activamos contigo los módulos que tu institución necesita y cargamos tus aulas, usuarios, docentes y apoderados, y la lista se puede importar masivamente desde Excel, sin digitar uno por uno.',
     },
     {
-      text: 'Después se coordina la parte física: las tarjetas de los estudiantes y los lectores RFID. También se puede registrar con el código QR de la credencial desde el celular del personal. Los tiempos los define el equipo contigo según tu institución.',
+      text: 'Después se coordina la parte física: las tarjetas de los usuarios y los lectores RFID. También se puede registrar con el código QR de la credencial desde el celular del personal. Los tiempos los define el equipo contigo según tu institución.',
       quickReplies: [
         q('pricing', 'Planes y precios', 'Quiero más información sobre los planes'),
         q('demo', 'Ver una demostración', 'Quiero ver una demostración'),
@@ -514,7 +514,7 @@ export const greeting = (): BotStep[] => [
 const ASK: Record<LeadStep, string> = {
   name: '¿Cómo te llamas?',
   institution: '¿Cómo se llama tu institución educativa?',
-  size: '¿Cuántos estudiantes tienen, aproximadamente?',
+  size: '¿Cuántos usuarios tienen, aproximadamente?',
   contact: '¿A qué celular (WhatsApp) o correo te escribimos?',
 }
 
@@ -618,12 +618,12 @@ function leadSummary(lead: Lead): BotStep[] {
   const subject = lead.purpose === 'demo' ? `Solicitud de demostración - ${lead.institution}` : `Solicitud de propuesta - ${lead.institution}`
   const message = [
     `Hola, soy ${lead.name} de ${lead.institution}. Quiero ${purposeText(lead.purpose)}.`,
-    `Estudiantes: ${lead.size}`,
+    `Usuarios: ${lead.size}`,
     `Contacto: ${lead.contact}`,
   ].join('\n')
   return [
     {
-      text: `Listo, ${lead.firstName} ✅ Esto es lo que va en tu solicitud:\n• Institución: ${lead.institution}\n• Estudiantes: ${lead.size}\n• Contacto: ${lead.contact}`,
+      text: `Listo, ${lead.firstName} ✅ Esto es lo que va en tu solicitud:\n• Institución: ${lead.institution}\n• Usuarios: ${lead.size}\n• Contacto: ${lead.contact}`,
     },
     {
       text: 'Para que le llegue al equipo, envíala por el medio que prefieras 👇',

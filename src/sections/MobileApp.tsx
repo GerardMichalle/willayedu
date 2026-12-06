@@ -30,7 +30,7 @@ import StoreBadges from '../components/StoreBadges'
 
 // `screen` enlaza cada punto con la pantalla del teléfono que lo ilustra
 const points: { icon: typeof Bell; text: string; screen?: number }[] = [
-  { icon: User, text: 'Cada estudiante tiene su perfil con su tarjeta digital, su código QR y su asistencia del mes', screen: 0 },
+  { icon: User, text: 'Cada usuario tiene su perfil con su tarjeta digital, su código QR y su asistencia del mes', screen: 0 },
   { icon: ScanLine, text: 'El personal registra asistencia escaneando el código QR de la credencial con la cámara', screen: 1 },
   { icon: WifiOff, text: 'Si se cae el internet, las lecturas se guardan y se envían al volver la conexión', screen: 2 },
   { icon: Bell, text: 'Avisos de ingreso, salida y comunicados directo en el celular', screen: 3 },
@@ -38,7 +38,7 @@ const points: { icon: typeof Bell; text: string; screen?: number }[] = [
 ]
 
 const screens = [
-  { label: 'Mi perfil del estudiante' },
+  { label: 'Mi perfil de usuario' },
   { label: 'Escáner de QR para el personal' },
   { label: 'Lecturas guardadas sin conexión' },
   { label: 'Avisos en el celular' },
@@ -302,7 +302,7 @@ function PerfilScreen() {
               </div>
               <div className="relative mt-5 flex items-end justify-between gap-4">
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">Estudiante</div>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">Usuario</div>
                   <div className="mt-0.5 text-[15px] font-semibold">Camila Torres</div>
                   <div className="mt-2 font-mono text-[11px] text-white/70">4° "B" · A-1004</div>
                   <div className="mt-3 font-mono text-[13px] font-semibold tracking-wider">9A41C07E</div>

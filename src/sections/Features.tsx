@@ -9,7 +9,7 @@ const features = [
     icon: ScanLine,
     title: 'Asistencia con tarjeta RFID o código QR',
     description:
-      'Cada estudiante marca su entrada con tarjeta RFID o código QR. Willay registra la hora y marca puntualidad o tardanza',
+      'Cada usuario marca su entrada con tarjeta RFID o código QR. Willay registra la hora y marca puntualidad o tardanza',
   },
   {
     icon: Bell,

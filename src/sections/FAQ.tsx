@@ -49,7 +49,7 @@ const faqs = [
   {
     question: '¿Cómo funciona el control de asistencia?',
     answer:
-      'Cada estudiante usa una tarjeta RFID o su código QR: al ingresar, pasa la tarjeta por el lector o el personal escanea el QR con el celular, y Willay registra la hora y marca puntualidad o tardanza según los turnos de la institución',
+      'Cada usuario usa una tarjeta RFID o su código QR: al ingresar, pasa la tarjeta por el lector o el personal escanea el QR con el celular, y Willay registra la hora y marca puntualidad o tardanza según los turnos de la institución',
   },
   {
     question: '¿Los apoderados reciben alertas?',
@@ -69,7 +69,7 @@ const faqs = [
   {
     question: '¿Se necesita comprar equipos especiales?',
     answer:
-      'Solo si usas lectores RFID: los lectores y las tarjetas se coordinan en la implementación, y con un celular y la app Android también puedes escanear el código QR de cada estudiante',
+      'Solo si usas lectores RFID: los lectores y las tarjetas se coordinan en la implementación, y con un celular y la app Android también puedes escanear el código QR de cada usuario',
   },
   {
     question: '¿Puedo solicitar una demostración?',

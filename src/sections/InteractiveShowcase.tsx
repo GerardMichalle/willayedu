@@ -9,7 +9,7 @@ import modoLibretasScreenshot from '../assets/screenshots/modo_profesor3.png'
 import modoEstudianteScreenshot from '../assets/screenshots/modoestudiante2.png'
 
 const points = [
-  { icon: ScanLine, text: 'Asistencia registrada en el momento en que el estudiante ingresa' },
+  { icon: ScanLine, text: 'Asistencia registrada en el momento en que el usuario ingresa' },
   { icon: Bell, text: 'Avisos automáticos en la plataforma y en el celular' },
   { icon: Megaphone, text: 'Comunicados en un par de clics, con seguimiento de lectura' },
   { icon: FileSpreadsheet, text: 'Reportes listos para exportar cuando los necesites' },
@@ -40,8 +40,8 @@ const slides = [
   },
   {
     src: modoEstudianteScreenshot,
-    label: 'Vista del estudiante',
-    alt: 'Perfil del estudiante en Willay con tarjeta digital, código QR y asistencia',
+    label: 'Vista del usuario',
+    alt: 'Perfil del usuario en Willay con tarjeta digital, código QR y asistencia',
   },
 ]
 
