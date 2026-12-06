@@ -114,7 +114,7 @@ export default function Terms() {
                 <h2 className="text-xl font-medium text-ink sm:text-2xl">4. Willay Academy</h2>
                 <ul className="mt-3 list-disc space-y-2 pl-5">
                   <li>Willay Academy ofrece cursos gratuitos y cursos de pago. Antes de pagar siempre ves el precio, en soles (S/) y en dólares (US$), y nunca se cobra nada sin que lo aceptes expresamente.</li>
-                  <li>Los cursos de pago se compran solo en el sitio web, no dentro de la app Android. Se paga con Yape, Plin o PayPal; después, la persona registra el número de operación (o el ID de la transacción de PayPal) y su nombre, y Willay verifica el pago de forma manual antes de activar el curso. Esa revisión puede tardar y, si el pago no se puede verificar, se rechaza y se avisa por correo.</li>
+                  <li>Los cursos de pago se compran solo en el sitio web, no dentro de la app Android. Se paga con Yape, Plin o PayPal y después la persona registra el número de operación (o el ID de la transacción de PayPal) y su nombre, y Willay verifica el pago de forma manual antes de activar el curso. Esa revisión puede tardar y, si el pago no se puede verificar, se rechaza y se avisa por correo.</li>
                   <li>El pago es único por el curso completo: no hay renovaciones ni cobros automáticos. El acceso no tiene fecha de vencimiento y se mantiene mientras tu cuenta exista.</li>
                   <li>Willay no recibe ni guarda los datos de tu tarjeta ni las claves de Yape, Plin o PayPal: el pago se hace en esos servicios.</li>
                   <li>El certificado de un curso es un reconocimiento de Willay a tu avance. No es un título oficial ni está avalado por el Ministerio de Educación.</li>

@@ -211,8 +211,7 @@ export default function Privacy() {
                     pendientes de sincronizar si el dispositivo se quedó sin conexión: todo esto
                     se guarda solo en el propio dispositivo, no se envía a ningún tercero. Willay
                     Academy guarda además en el dispositivo una copia del avance de cada curso,
-                    separada por persona, para no perder lo hecho si se corta la conexión; se
-                    borra al cerrar sesión.
+                    separada por persona, para no perder lo hecho si se corta la conexión, y se borra al cerrar sesión.
                   </li>
                   <li>
                     <strong className="text-ink">Compras:</strong> la app Android no permite
@@ -386,7 +385,7 @@ export default function Privacy() {
                       <tr>
                         <td className="border-b border-line px-4 py-3 align-top">Vercel</td>
                         <td className="border-b border-line px-4 py-3 align-top">Alojar las páginas de los sitios web y recibir las respuestas de la encuesta de este sitio</td>
-                        <td className="border-b border-line px-4 py-3 align-top">Dirección IP y datos técnicos de cada visita (registros de acceso estándar); respuestas de la encuesta</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Dirección IP y datos técnicos de cada visita (registros de acceso estándar) y respuestas de la encuesta</td>
                       </tr>
                       <tr>
                         <td className="border-b border-line px-4 py-3 align-top">Neon (base de datos en la nube)</td>
@@ -433,7 +432,7 @@ export default function Privacy() {
                   <li>Las contraseñas se almacenan cifradas (nunca en texto plano).</li>
                   <li>Toda comunicación entre la app/web y el servidor viaja cifrada (HTTPS/TLS).</li>
                   <li>Los datos de cada institución están aislados de los de las demás.</li>
-                  <li>El acceso a cada dato está limitado según el rol del usuario (un docente no ve lo mismo que un administrador; un apoderado solo ve a sus propios hijos).</li>
+                  <li>El acceso a cada dato está limitado según el rol del usuario (un docente no ve lo mismo que un administrador y un apoderado solo ve a sus propios hijos).</li>
                   <li>Las fotografías y documentos se sirven mediante enlaces firmados de corta duración, no URLs públicas permanentes.</li>
                   <li>El código QR de la credencial no contiene datos personales: solo un identificador que únicamente tiene sentido dentro del sistema de la institución.</li>
                   <li>Hacemos copias de seguridad periódicas de la base de datos para poder recuperar la información ante una falla.</li>

@@ -34,54 +34,54 @@ const faqs = [
   {
     question: '¿Qué tipo de instituciones pueden usar el sistema?',
     answer:
-      'Para instituciones educativas peruanas de cualquier tamaño: jardines, institutos y centros educativos. Activamos solo los módulos que necesitas, como notas y libretas, conducta o convivencia',
+      'Para instituciones educativas peruanas de cualquier tamaño, como jardines, institutos y centros educativos, que activan solo los módulos que necesitan, como notas y libretas, conducta o convivencia',
   },
   {
     question: '¿Funciona también para docentes, personal o empresas?',
     answer:
-      'Hoy Willay registra la asistencia de los estudiantes. La asistencia de docentes, personal y empresas pequeñas está en desarrollo: escríbenos y te avisamos cuando esté lista',
+      'Hoy Willay registra la asistencia de los estudiantes, y la de docentes, personal y empresas pequeñas está en desarrollo: escríbenos y te avisamos cuando esté lista',
   },
   {
     question: '¿Funciona desde celulares?',
     answer:
-      'Sí. Puedes usar Willay desde el navegador de cualquier dispositivo (computadora, tablet o celular) sin instalar nada. Además, hay una app para Android disponible en Google Play; la versión para iPhone llegará próximamente',
+      'Sí, puedes usar Willay desde el navegador de cualquier dispositivo (computadora, tablet o celular) sin instalar nada, y además hay una app para Android disponible en Google Play y la versión para iPhone llegará próximamente',
   },
   {
     question: '¿Cómo funciona el control de asistencia?',
     answer:
-      'Cada estudiante usa una tarjeta RFID o su código QR. Al ingresar, pasa la tarjeta por el lector o el personal escanea el QR con el celular, y Willay registra la hora y marca puntualidad o tardanza según los turnos de la institución',
+      'Cada estudiante usa una tarjeta RFID o su código QR: al ingresar, pasa la tarjeta por el lector o el personal escanea el QR con el celular, y Willay registra la hora y marca puntualidad o tardanza según los turnos de la institución',
   },
   {
     question: '¿Los apoderados reciben alertas?',
     answer:
-      'Sí. Reciben un aviso en la plataforma y, con la app Android, también en el celular, en cada ingreso y salida. Lo mismo con un comunicado nuevo',
+      'Sí, reciben un aviso en la plataforma y, con la app Android, también en el celular, en cada ingreso y salida, y lo mismo con un comunicado nuevo',
   },
   {
     question: '¿Cómo funcionan las notas y libretas?',
     answer:
-      'Es un módulo opcional. El tutor sube la libreta oficial (escaneada o en PDF) cada bimestre y los apoderados la consultan y descargan cuando quieran',
+      'Es un módulo opcional: el tutor sube la libreta oficial (escaneada o en PDF) cada bimestre y los apoderados la consultan y descargan cuando quieran',
   },
   {
     question: '¿La información está protegida?',
     answer:
-      'Sí. Todo viaja cifrado (HTTPS), las contraseñas están cifradas y los datos de cada institución están aislados de los demás. El administrador puede revisar quién hizo cada cambio y Willay cumple la Ley N.° 29733 de Protección de Datos Personales del Perú',
+      'Sí, todo viaja cifrado (HTTPS), las contraseñas están cifradas, los datos de cada institución están aislados de los demás, el administrador puede revisar quién hizo cada cambio y Willay cumple la Ley N.° 29733 de Protección de Datos Personales del Perú',
   },
   {
     question: '¿Se necesita comprar equipos especiales?',
     answer:
-      'Depende de cómo registres la asistencia. Con lectores RFID se necesitan los lectores y las tarjetas, que se coordinan en la implementación. Sin ellos, también puedes escanear el código QR de cada estudiante con un celular con la app Android',
+      'Solo si usas lectores RFID: los lectores y las tarjetas se coordinan en la implementación, y con un celular y la app Android también puedes escanear el código QR de cada estudiante',
   },
   {
     question: '¿Puedo solicitar una demostración?',
     answer:
-      'Claro. Escríbenos por WhatsApp o correo y coordinamos una demostración sin costo, adaptada a la realidad de tu institución',
+      'Claro, escríbenos por WhatsApp o correo y coordinamos una demostración sin costo, adaptada a la realidad de tu institución',
   },
   {
     question: '¿Cómo creo mi cuenta en Willay Academy?',
     answer: (isOpen: boolean) => (
       <>
         Entra a la sección Academia de esta página, toca Crear cuenta, completa tus datos y escribe el código de
-        verificación que te llega a tu correo. Mira el paso a paso en este video de 44 segundos
+        verificación que te llega a tu correo, y aquí abajo tienes el paso a paso en un video de 44 segundos
         <CreateAccountVideo isOpen={isOpen} />
       </>
     ),

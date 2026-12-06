@@ -1,12 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
+  Award,
   BatteryFull,
   Bell,
+  Camera,
   Check,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Download,
+  Flame,
+  ImagePlus,
   LogOut,
   Megaphone,
+  QrCode,
   RefreshCw,
   ScanLine,
   ShieldCheck,
@@ -23,16 +30,18 @@ import StoreBadges from '../components/StoreBadges'
 
 // `screen` enlaza cada punto con la pantalla del teléfono que lo ilustra
 const points: { icon: typeof Bell; text: string; screen?: number }[] = [
-  { icon: Bell, text: 'Avisos de ingreso, salida y comunicados directo en el celular', screen: 0 },
+  { icon: User, text: 'Cada estudiante tiene su perfil con su tarjeta digital, su código QR y su asistencia del mes', screen: 0 },
   { icon: ScanLine, text: 'El personal registra asistencia escaneando el código QR de la credencial con la cámara', screen: 1 },
   { icon: WifiOff, text: 'Si se cae el internet, las lecturas se guardan y se envían al volver la conexión', screen: 2 },
+  { icon: Bell, text: 'Avisos de ingreso, salida y comunicados directo en el celular', screen: 3 },
   { icon: ShieldCheck, text: 'Sin publicidad y con permisos mínimos: cámara solo para el QR, notificaciones opcionales' },
 ]
 
 const screens = [
-  { label: 'Avisos en el celular' },
+  { label: 'Mi perfil del estudiante' },
   { label: 'Escáner de QR para el personal' },
   { label: 'Lecturas guardadas sin conexión' },
+  { label: 'Avisos en el celular' },
 ]
 
 // Los avisos cuelgan fuera del teléfono, así que solo se muestran donde hay lugar a los lados (desde `md`).
@@ -55,9 +64,9 @@ const notificationDays = ['Hoy', 'Ayer']
 
 // Pestañas de la barra inferior del teléfono; `screen` dice con qué pantalla del carrusel queda activa
 const tabs = [
-  { icon: Bell, label: 'Avisos', screens: [0] },
+  { icon: Bell, label: 'Avisos', screens: [3] },
   { icon: ScanLine, label: 'Escanear', screens: [1, 2] },
-  { icon: User, label: 'Perfil', screens: [] as number[] },
+  { icon: User, label: 'Perfil', screens: [0] },
 ]
 
 const pendingReadings = ['07:36', '07:38', '07:41']
@@ -176,7 +185,180 @@ function OfflineScreen() {
   )
 }
 
-const screenViews = [NotificationsScreen, ScannerScreen, OfflineScreen]
+// "Mi perfil" tal cual lo muestra el sistema (pages/portal/MiPerfil.tsx en vista de celular): mismas medidas, colores, etiquetas y orden.
+// Se dibuja con el ancho de un celular de 360 px (cards de 328 px) y se reduce para que entre en el teléfono de la ilustración.
+const PERFIL_ANCHO = 328
+const perfilEtiqueta = 'font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#9A9CA3]'
+const perfilTarjeta = 'rounded-[14px] border border-[#E9EAEC] bg-white'
+
+// Una barra por día hábil del mes: 14 puntuales, 2 tardanzas, 1 falta y los días que aún no llegan
+const perfilDias = ['ok', 'ok', 'ok', 'tarde', 'ok', 'ok', 'ok', 'ok', 'falta', 'ok', 'ok', 'tarde', 'ok', 'ok', 'ok', 'ok', 'ok', '', '', '', '']
+const perfilColorDia: Record<string, string> = { ok: 'bg-[#1F9D55]/70', tarde: 'bg-[#C97A10]', falta: 'bg-[#D33030]', '': 'bg-[#E9EAEC]' }
+
+function PerfilScreen() {
+  const cajaRef = useRef<HTMLDivElement>(null)
+  const [escala, setEscala] = useState(230 / PERFIL_ANCHO)
+  const [segundos, setSegundos] = useState(21)
+  const [enVista, setEnVista] = useState(false)
+
+  // Baja sola recién cuando la persona ya está viendo el teléfono (si no, terminaría antes de que llegue a esta sección)
+  useEffect(() => {
+    const caja = cajaRef.current
+    if (!caja) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setEnVista(true)
+        observer.disconnect()
+      }
+    }, { threshold: 0.6 })
+    observer.observe(caja)
+    return () => observer.disconnect()
+  }, [])
+
+  useLayoutEffect(() => {
+    const caja = cajaRef.current
+    if (!caja) return
+    const medir = () => setEscala(caja.clientWidth / PERFIL_ANCHO)
+    medir()
+    const observer = new ResizeObserver(medir)
+    observer.observe(caja)
+    return () => observer.disconnect()
+  }, [])
+
+  // El QR de la tarjeta se renueva solo, como en el sistema
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => setSegundos((s) => (s <= 1 ? 30 : s - 1)), 1000)
+    return () => clearInterval(id)
+  }, [])
+
+  return (
+    <div ref={cajaRef} className="h-full w-full overflow-hidden">
+      <div
+        className="origin-top-left text-[13.5px] leading-normal text-[#17181A]"
+        style={{ width: PERFIL_ANCHO, transform: `scale(${escala})` }}
+      >
+        <div className={`${enVista ? 'perfil-baja' : ''} flex flex-col gap-4`}>
+          {/* Cabecera con identidad */}
+          <div className={`${perfilTarjeta} overflow-hidden`}>
+            <div className="relative h-[92px] bg-gradient-to-r from-[#E02D2D] to-[#F2683C]">
+              <div
+                className="absolute inset-0 opacity-[.15]"
+                style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, #fff 1.5px, transparent 1.5px)', backgroundSize: '22px 22px' }}
+              />
+              <span className="absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-full bg-black/30 text-white">
+                <ImagePlus size={13} />
+              </span>
+            </div>
+            <div className="flex flex-col items-center gap-4 px-7 pb-6 text-center">
+              <div className="relative -mt-12">
+                <span className="grid h-[104px] w-[104px] place-items-center rounded-full border-4 border-white bg-[#FDEBEB] text-[32px] font-bold text-[#E02D2D] shadow-sm">
+                  CT
+                </span>
+                <span className="absolute -bottom-1 -right-1 grid h-8 w-8 place-items-center rounded-full bg-[#17181A] text-white">
+                  <Camera size={14} />
+                </span>
+              </div>
+              <div className="min-w-[200px]">
+                <p className="text-[23px] font-bold tracking-tight">Camila Torres</p>
+                <div className="mt-1.5 flex flex-wrap items-center justify-center gap-2">
+                  <span className="inline-flex items-center rounded-full bg-[#FDEBEB] px-2.5 py-1 text-[11px] font-semibold text-[#E02D2D]">4° "B"</span>
+                  <span className="font-mono text-[11.5px] text-[#55575C]">COD. A-1004</span>
+                  <span className="font-mono text-[11.5px] text-[#55575C]">Apod. Rosa Torres</span>
+                </div>
+              </div>
+              <div className="flex gap-6">
+                <div className="text-center">
+                  <div className="flex items-center justify-center gap-1 text-[#C97A10]"><Flame size={15} /><span className="text-[22px] font-bold">12</span></div>
+                  <div className={`${perfilEtiqueta} mt-0.5 !text-[9.5px]`}>Días seguidos</div>
+                </div>
+                <div className="text-center">
+                  <div className="flex items-center justify-center gap-1 text-[#1F9D55]"><CheckCircle2 size={15} /><span className="text-[22px] font-bold">16.8</span></div>
+                  <div className={`${perfilEtiqueta} mt-0.5 !text-[9.5px]`}>Promedio</div>
+                </div>
+                <div className="text-center">
+                  <div className="flex items-center justify-center gap-1 text-[#2563EB]"><Award size={15} /><span className="text-[22px] font-bold">3</span></div>
+                  <div className={`${perfilEtiqueta} mt-0.5 !text-[9.5px]`}>Méritos</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Tarjeta digital */}
+          <div className={`${perfilTarjeta} p-6`}>
+            <div className="mb-4">
+              <p className="text-[15px] font-bold tracking-tight">Mi tarjeta digital</p>
+              <p className="mt-0.5 text-[12px] text-[#9A9CA3]">Preséntala en el lector si olvidaste tu tarjeta física</p>
+            </div>
+            <div className="relative overflow-hidden rounded-[16px] bg-[#17181A] p-5 text-white">
+              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#E02D2D]/20" />
+              <div className="absolute -bottom-14 -right-2 h-32 w-32 rounded-full bg-[#E02D2D]/10" />
+              <div className="relative flex items-start justify-between">
+                <div className="flex items-center gap-2">
+                  <Logo className="h-5 w-5" />
+                  <span className="text-[14px] font-bold">Willay</span>
+                </div>
+                <Wifi size={17} className="rotate-90 opacity-80" />
+              </div>
+              <div className="relative mt-5 flex items-end justify-between gap-4">
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">Estudiante</div>
+                  <div className="mt-0.5 text-[15px] font-semibold">Camila Torres</div>
+                  <div className="mt-2 font-mono text-[11px] text-white/70">4° "B" · A-1004</div>
+                  <div className="mt-3 font-mono text-[13px] font-semibold tracking-wider">9A41C07E</div>
+                </div>
+                <div className="flex flex-col items-end gap-1">
+                  <div className="h-[108px] w-[108px] overflow-hidden rounded-[8px] border border-[#E9EAEC] bg-white p-1.5">
+                    <QrExample />
+                  </div>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/50">Se renueva en {segundos}s</span>
+                </div>
+              </div>
+            </div>
+            <div className="mt-4 flex items-center justify-between">
+              <p className="text-[11.5px] text-[#9A9CA3]">Institución Piloto · válida 2026</p>
+              <div className="flex items-center gap-4">
+                <span className="flex items-center gap-1.5 whitespace-nowrap text-[12px] font-semibold text-[#E02D2D]"><QrCode size={13} /> Mostrar</span>
+                <span className="flex items-center gap-1.5 whitespace-nowrap text-[12px] font-semibold text-[#E02D2D]"><Download size={13} /> Descargar QR</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Mi asistencia */}
+          <div className={`${perfilTarjeta} p-6`}>
+            <p className="mb-4 text-[15px] font-bold tracking-tight">Mi asistencia · Mayo</p>
+            <div className="flex gap-8">
+              <div><div className={perfilEtiqueta}>Asistí</div><div className="text-[24px] font-bold text-[#1F9D55]">16</div></div>
+              <div><div className={perfilEtiqueta}>Tardanzas</div><div className="text-[24px] font-bold text-[#C97A10]">2</div></div>
+              <div><div className={perfilEtiqueta}>Faltas</div><div className="text-[24px] font-bold">1</div></div>
+            </div>
+            <div className="mt-4 flex gap-1">
+              {perfilDias.map((estado, i) => (
+                <span key={i} className={`h-2 flex-1 rounded-full ${perfilColorDia[estado]}`} />
+              ))}
+            </div>
+            <p className="mt-2 text-[11.5px] text-[#9A9CA3]">Cada barra es un día de clases del mes (lunes a viernes)</p>
+          </div>
+
+          {/* Mi conducta */}
+          <div className={`${perfilTarjeta} p-6`}>
+            <p className="mb-4 text-[15px] font-bold tracking-tight">Mi conducta</p>
+            <div className="flex items-start gap-3">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E8F6EE] text-[#1F9D55]"><Award size={14} /></span>
+              <div>
+                <p className="text-[13px] font-semibold">Mérito · Participación</p>
+                <p className="mt-0.5 text-[12px] text-[#55575C]">Explicó el experimento de ciencias a sus compañeros</p>
+                <span className="mt-1 block font-mono text-[10.5px] text-[#55575C]">2026-05-12 · Prof. Rojas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const screenViews = [PerfilScreen, ScannerScreen, OfflineScreen, NotificationsScreen]
 
 function PhoneCarousel({ index, setIndex }: { index: number; setIndex: (next: number) => void }) {
   const [isPaused, setIsPaused] = useState(false)
@@ -259,7 +441,7 @@ function PhoneCarousel({ index, setIndex }: { index: number; setIndex: (next: nu
             <Logo className="h-6 w-6" withWordmark />
             <span className="relative">
               <Bell className="h-[1.15rem] w-[1.15rem] text-ink-soft" strokeWidth={1.8} aria-hidden="true" />
-              {index === 0 && <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-brand ring-2 ring-warm" />}
+              {index === 3 && <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-brand ring-2 ring-warm" />}
             </span>
           </div>
 
@@ -284,7 +466,7 @@ function PhoneCarousel({ index, setIndex }: { index: number; setIndex: (next: nu
           </div>
         </div>
 
-        {index === 0 &&
+        {index === 3 &&
           floatingBadges.map((badge) => (
             <div
               key={badge.text}

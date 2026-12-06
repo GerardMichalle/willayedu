@@ -7,13 +7,13 @@ const steps = [
     number: '01',
     icon: Upload,
     title: 'Registra',
-    description: 'Activamos los módulos que necesitas y cargas tus aulas, estudiantes y docentes. La matrícula se puede importar desde Excel',
+    description: 'Activamos los módulos que necesitas y cargas a las personas y sus grupos. Todo se puede importar desde Excel',
   },
   {
     number: '02',
     icon: Radio,
     title: 'Gestiona',
-    description: 'El estudiante pasa su tarjeta o muestra su QR al entrar; Willay registra la asistencia y avisa a los apoderados',
+    description: 'Cada persona marca su entrada con tarjeta o código QR, y Willay registra la asistencia y avisa a quien debe enterarse',
   },
   {
     number: '03',

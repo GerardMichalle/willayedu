@@ -416,7 +416,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
       text: 'Si se cae el internet no se pierde la asistencia 👌 Cuando el personal registra con la app (escaneando el QR), las lecturas quedan guardadas en el teléfono y se envían solas al volver la conexión.',
     },
     {
-      text: 'Eso aplica a la app; cómo se maneja con los lectores RFID en tu caso te lo explica el equipo en la demostración.',
+      text: 'Eso aplica a la app, y cómo se maneja con los lectores RFID en tu caso te lo explica el equipo en la demostración.',
       quickReplies: [
         q('app', 'Sobre la app', 'Cuéntame sobre la app'),
         q('start', '¿Qué necesito para empezar?'),
@@ -427,7 +427,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   start: () => [
     {
-      text: 'Primero activamos contigo los módulos que tu institución necesita y cargamos tus aulas, estudiantes, docentes y apoderados; la matrícula se puede importar masivamente desde Excel, sin digitar uno por uno.',
+      text: 'Primero activamos contigo los módulos que tu institución necesita y cargamos tus aulas, estudiantes, docentes y apoderados, y la matrícula se puede importar masivamente desde Excel, sin digitar uno por uno.',
     },
     {
       text: 'Después se coordina la parte física: las tarjetas de los estudiantes y los lectores RFID. También se puede registrar con el código QR de la credencial desde el celular del personal. Los tiempos los define el equipo contigo según tu institución.',

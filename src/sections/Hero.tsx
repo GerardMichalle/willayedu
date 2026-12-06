@@ -1,9 +1,10 @@
 import { type MouseEvent } from 'react'
+import { FileSpreadsheet, ScanLine, Smartphone } from 'lucide-react'
 import Container from '../components/Container'
 import Button from '../components/Button'
-import MockupFrame from '../components/MockupFrame'
+import HeroVisual from '../components/HeroVisual'
 import Reveal from '../components/Reveal'
-import loginScreenshot from '../assets/screenshots/login.png'
+import { PLAY_STORE_URL } from '../lib/constants'
 
 const scrollToPlatform = (event: MouseEvent<HTMLAnchorElement>) => {
   event.preventDefault()
@@ -42,8 +43,32 @@ export default function Hero() {
             </div>
           </Reveal>
 
+          <Reveal delay={200}>
+            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-ink-soft">
+              <li className="flex items-center">
+                <a
+                  href={PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-ink"
+                >
+                  <Smartphone className="h-4 w-4 text-brand" strokeWidth={1.8} aria-hidden="true" />
+                  App Android en Google Play
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <ScanLine className="h-4 w-4 text-brand" strokeWidth={1.8} aria-hidden="true" />
+                Asistencia con tarjeta o código QR
+              </li>
+              <li className="flex items-center gap-2">
+                <FileSpreadsheet className="h-4 w-4 text-brand" strokeWidth={1.8} aria-hidden="true" />
+                Importa tu lista desde Excel
+              </li>
+            </ul>
+          </Reveal>
+
           <Reveal delay={240}>
-            <p className="mt-10 max-w-md text-sm leading-relaxed text-ink-faint">
+            <p className="mt-8 max-w-md text-sm leading-relaxed text-ink-faint">
               <span className="font-medium text-ink-soft">Willay</span> viene del quechua:{' '}
               <em className="not-italic text-ink-soft">avisar, contar, hacer saber</em>. Gestiona la asistencia de tu institución y mantén informados a todos, al instante
             </p>
@@ -51,19 +76,8 @@ export default function Hero() {
         </div>
 
         <Reveal delay={120} className="max-sm:order-first">
-          <div className="relative lg:origin-left lg:scale-[1.08]">
-            {/* Sombra neutra y suave detrás de la imagen (antes era un marco rosa) */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 -z-10 rounded-2xl shadow-[0_45px_80px_-35px_rgba(31,27,24,0.40),0_20px_40px_-25px_rgba(31,27,24,0.20)]"
-            />
-            <MockupFrame
-              src={loginScreenshot}
-              label="Inicio de sesión del sistema"
-              alt="Pantalla de inicio de sesión de Willay"
-              aspect="aspect-[1672/941]"
-              showBrowserChrome={false}
-            />
+          <div className="xl:origin-left xl:scale-[1.08]">
+            <HeroVisual />
           </div>
         </Reveal>
       </Container>
