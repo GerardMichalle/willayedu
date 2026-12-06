@@ -528,7 +528,7 @@ export default function MobileApp() {
             align="left"
             eyebrow="App para Android"
             title="Willay también en tu celular"
-            subtitle="Los apoderados se enteran al momento y el personal puede registrar asistencia desde su teléfono"
+            subtitle="Los responsables se enteran al momento y el personal puede registrar asistencia desde su teléfono"
           />
 
           <ul className="mt-8 flex flex-col gap-5">

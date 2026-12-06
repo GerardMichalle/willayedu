@@ -182,7 +182,7 @@ const INTENTS: { id: string; patterns: Pattern[] }[] = [
   },
   {
     id: 'libretas',
-    patterns: [[/\b(libreta|libretas|notas|boleta|boletas|calificacion|calificaciones|promedio|promedios|bimestre|bimestres|trimestre)\b/, 2]],
+    patterns: [[/\b(libreta|libretas|notas|boleta|boletas|calificacion|calificaciones|promedio|promedios|bimestre|bimestres|trimestre|documento|documentos)\b/, 2]],
   },
   {
     id: 'comunicados',
@@ -271,7 +271,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
       quickReplies: [
         q('asistencia', 'Asistencia', 'Cuéntame sobre la asistencia'),
         q('alertas', 'Avisos en tiempo real', 'Cuéntame sobre los avisos en tiempo real'),
-        q('libretas', 'Notas y libretas', 'Cuéntame sobre las notas y libretas'),
+        q('libretas', 'Documentos', 'Cuéntame sobre los documentos'),
         q('comunicados', 'Comunicados', 'Cuéntame sobre los comunicados'),
         q('reportes', 'Reportes', 'Cuéntame sobre los reportes'),
         q('app', 'La app', 'Cuéntame sobre la app'),
@@ -313,7 +313,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
       text: 'Piensa en la entrada de las 7:30. El usuario pasa su tarjeta por el lector (o el personal escanea el código QR de su credencial con el celular) y Willay registra la hora al instante.',
     },
     {
-      text: 'Según los turnos que defina tu institución, lo marca como puntual o tardanza, y los apoderados y tu equipo lo ven en la plataforma de inmediato. Sin planillas ni digitar después.',
+      text: 'Según los turnos que defina tu institución, lo marca como puntual o tardanza, y los responsables y tu equipo lo ven en la plataforma de inmediato. Sin planillas ni digitar después.',
       quickReplies: [
         q('alertas', 'Avisos en tiempo real', 'Cuéntame sobre los avisos en tiempo real'),
         q('start', '¿Qué necesito para empezar?'),
@@ -324,22 +324,22 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   alertas: () => [
     {
-      text: 'Cuando el usuario ingresa o sale, el apoderado recibe el aviso dentro de Willay. Si usa la app Android y activa las notificaciones, le llega también al celular, como cualquier mensaje.',
+      text: 'Cuando el usuario ingresa o sale, el responsable recibe el aviso dentro de Willay. Si usa la app Android y activa las notificaciones, le llega también al celular, como cualquier mensaje.',
     },
     {
-      text: 'Lo mismo pasa con un comunicado nuevo y, si el módulo de libretas está activo, cuando se publica una libreta.',
+      text: 'Lo mismo pasa con un comunicado nuevo y, si el módulo de documentos está activo, cuando se publica un documento.',
       quickReplies: [
         q('app', 'Sobre la app', 'Cuéntame sobre la app'),
-        q('libretas', 'Notas y libretas', 'Cuéntame sobre las notas y libretas'),
+        q('libretas', 'Documentos', 'Cuéntame sobre los documentos'),
         q('demo', 'Ver una demostración', 'Quiero ver una demostración'),
       ],
     },
   ],
 
   libretas: () => [
-    { text: 'Las notas y libretas son un módulo opcional. El tutor de cada aula sube la libreta oficial de tu institución (escaneada o en PDF) cada bimestre.' },
+    { text: 'Los documentos son un módulo opcional. La persona a cargo de cada grupo sube el documento oficial de tu institución (escaneado o en PDF) cada periodo.' },
     {
-      text: 'La familia la consulta y la descarga cuando quiera, sin esperar la reunión presencial. Tú sigues usando tu formato de siempre.',
+      text: 'Los responsables lo consultan y lo descargan cuando quieran, sin esperar una reunión presencial. Tú sigues usando tu formato de siempre.',
       quickReplies: [
         q('comunicados', 'Comunicados', 'Cuéntame sobre los comunicados'),
         q('reportes', 'Reportes', 'Cuéntame sobre los reportes'),
@@ -350,7 +350,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   comunicados: () => [
     {
-      text: 'Puedes enviar un comunicado a toda la institución o solo a un aula, con una imagen si quieres, y ver quién ya lo leyó y quién todavía no. Así no dependes de preguntar "¿les llegó el mensaje?".',
+      text: 'Puedes enviar un comunicado a toda la institución o solo a un grupo, con una imagen si quieres, y ver quién ya lo leyó y quién todavía no. Así no dependes de preguntar "¿les llegó el mensaje?".',
       quickReplies: [
         q('alertas', 'Avisos en tiempo real', 'Cuéntame sobre los avisos en tiempo real'),
         q('reportes', 'Reportes', 'Cuéntame sobre los reportes'),
@@ -364,7 +364,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
       text: 'El padrón de usuarios y los registros de asistencia se exportan a Excel en segundos, listos para compartir con dirección. Además, en el panel ves indicadores en tiempo real, como la asistencia del día.',
       quickReplies: [
         q('asistencia', 'Asistencia', 'Cuéntame sobre la asistencia'),
-        q('libretas', 'Notas y libretas', 'Cuéntame sobre las notas y libretas'),
+        q('libretas', 'Documentos', 'Cuéntame sobre los documentos'),
         q('demo', 'Ver una demostración', 'Quiero ver una demostración'),
       ],
     },
@@ -373,7 +373,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
   app: () => [
     { text: 'La app de Willay ya está disponible en Google Play para Android. La versión para iPhone llegará próximamente.' },
     {
-      text: 'Los apoderados reciben los avisos de ingreso y salida en el celular, y el personal puede registrar asistencia escaneando el código QR con la cámara.',
+      text: 'Los responsables reciben los avisos de ingreso y salida en el celular, y el personal puede registrar asistencia escaneando el código QR con la cámara.',
       links: [{ label: 'Ver en Google Play', href: PLAY_STORE_URL, external: true }],
       quickReplies: [
         q('offline', '¿Y si se cae el internet?'),
@@ -385,7 +385,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   access: () => [
     {
-      text: 'En Willay no hay registro público: tu institución es la que crea tu cuenta, para cualquier usuario, sea familia, docente o personal.',
+      text: 'En Willay no hay registro público: tu institución es la que crea tu cuenta, para cualquier usuario, sea responsable o parte del personal.',
     },
     {
       text: 'Si ya tienes tus datos, ingresa desde el navegador del celular, tablet o computadora, o con la app Android. Si todavía no los tienes, pídelos en tu institución.',
@@ -405,7 +405,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
       text: 'Los datos son de tu institución: ella es la titular del banco de datos y Willay solo los procesa por encargo suyo, bajo la Ley N.° 29733. No se usan para publicidad ni se venden.',
     },
     {
-      text: 'Y cada perfil (dirección, docentes, usuarios, apoderados y administración) accede solo a lo que le corresponde. Además, el administrador puede ver en Actividad quién hizo cada cambio en su institución.',
+      text: 'Y cada perfil (dirección, personal, usuarios, responsables y administración) accede solo a lo que le corresponde. Además, el administrador puede ver en Actividad quién hizo cada cambio en su institución.',
       links: [{ label: 'Política de privacidad', href: '/politica-de-privacidad', external: true }],
       quickReplies: [q('demo', 'Ver una demostración', 'Quiero ver una demostración'), q('human', 'Hablar con el equipo')],
     },
@@ -427,7 +427,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   start: () => [
     {
-      text: 'Primero activamos contigo los módulos que tu institución necesita y cargamos tus aulas, usuarios, docentes y apoderados, y la lista se puede importar masivamente desde Excel, sin digitar uno por uno.',
+      text: 'Primero activamos contigo los módulos que tu institución necesita y cargamos tus grupos, usuarios, personal y responsables, y la lista se puede importar masivamente desde Excel, sin digitar uno por uno.',
     },
     {
       text: 'Después se coordina la parte física: las tarjetas de los usuarios y los lectores RFID. También se puede registrar con el código QR de la credencial desde el celular del personal. Los tiempos los define el equipo contigo según tu institución.',

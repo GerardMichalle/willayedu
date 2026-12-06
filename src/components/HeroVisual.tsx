@@ -40,7 +40,7 @@ export default function HeroVisual() {
     <div
       className="hero-visual w-full"
       role="img"
-      aria-label="El ingreso al sistema y su panel de asistencia en vivo en una laptop y, en un celular, el aviso al apoderado: Camila ingresó, llegó a la institución a las 07:38"
+      aria-label="El ingreso al sistema y su panel de asistencia en vivo en una laptop y, en un celular, el aviso al responsable: Camila ingresó, llegó a la institución a las 07:38"
     >
       <div className="hero-visual-stage relative aspect-[60/44] w-full select-none" aria-hidden="true">
         {/* Laptop con capturas reales del sistema */}

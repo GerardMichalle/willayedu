@@ -34,12 +34,12 @@ const faqs = [
   {
     question: '¿Qué tipo de instituciones pueden usar el sistema?',
     answer:
-      'Para instituciones educativas peruanas de cualquier tamaño, como jardines, institutos y centros educativos, que activan solo los módulos que necesitan, como notas y libretas, conducta o convivencia',
+      'Para instituciones educativas peruanas de cualquier tamaño, como jardines, institutos y centros educativos, que activan solo los módulos que necesitan, como documentos, conducta o convivencia',
   },
   {
-    question: '¿Funciona también para docentes, personal o empresas?',
+    question: '¿Funciona también para el personal o para empresas?',
     answer:
-      'Hoy Willay registra la asistencia de los estudiantes, y la de docentes, personal y empresas pequeñas está en desarrollo: escríbenos y te avisamos cuando esté lista',
+      'Hoy Willay registra la asistencia de los estudiantes, y la del personal y de empresas pequeñas está en desarrollo: escríbenos y te avisamos cuando esté lista',
   },
   {
     question: '¿Funciona desde celulares?',
@@ -52,14 +52,14 @@ const faqs = [
       'Cada usuario usa una tarjeta RFID o su código QR: al ingresar, pasa la tarjeta por el lector o el personal escanea el QR con el celular, y Willay registra la hora y marca puntualidad o tardanza según los turnos de la institución',
   },
   {
-    question: '¿Los apoderados reciben alertas?',
+    question: '¿Los responsables reciben alertas?',
     answer:
       'Sí, reciben un aviso en la plataforma y, con la app Android, también en el celular, en cada ingreso y salida, y lo mismo con un comunicado nuevo',
   },
   {
-    question: '¿Cómo funcionan las notas y libretas?',
+    question: '¿Cómo funcionan los documentos?',
     answer:
-      'Es un módulo opcional: el tutor sube la libreta oficial (escaneada o en PDF) cada bimestre y los apoderados la consultan y descargan cuando quieran',
+      'Es un módulo opcional: la persona a cargo sube el documento oficial (escaneado o en PDF) cada periodo y los responsables lo consultan y descargan cuando quieran',
   },
   {
     question: '¿La información está protegida?',

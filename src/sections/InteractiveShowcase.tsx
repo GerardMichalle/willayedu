@@ -26,17 +26,17 @@ const slides = [
   {
     src: panelPrincipalScreenshot,
     label: 'Vista de control en vivo',
-    alt: 'Vista de control en vivo de Willay mostrando asistencia, comunicados y libretas del día',
+    alt: 'Vista de control en vivo de Willay mostrando asistencia, comunicados y documentos del día',
   },
   {
     src: modoProfesorScreenshot,
-    label: 'Vista del profesor',
-    alt: 'Panel del profesor en Willay con asistencia en vivo y acciones rápidas del aula',
+    label: 'Vista del personal',
+    alt: 'Panel del personal en Willay con asistencia en vivo y acciones rápidas del grupo',
   },
   {
     src: modoLibretasScreenshot,
-    label: 'Notas y libretas (módulo opcional)',
-    alt: 'Carga de libretas digitales por el profesor en Willay, un módulo opcional',
+    label: 'Documentos (módulo opcional)',
+    alt: 'Carga de documentos digitales por el personal en Willay, un módulo opcional',
   },
   {
     src: modoEstudianteScreenshot,

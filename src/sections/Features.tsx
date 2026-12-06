@@ -15,19 +15,19 @@ const features = [
     icon: Bell,
     title: 'Avisos en tiempo real',
     description:
-      'Los apoderados reciben un aviso en cada ingreso y salida, en la plataforma y en el celular',
+      'Los responsables reciben un aviso en cada ingreso y salida, en la plataforma y en el celular',
   },
   {
     icon: LayoutGrid,
     title: 'Módulos según tu institución',
     description:
-      'Notas y libretas, conducta y convivencia son opcionales: activamos solo lo que tu institución necesita',
+      'Documentos, conducta y convivencia son opcionales: activamos solo lo que tu institución necesita',
   },
   {
     icon: Megaphone,
     title: 'Comunicados con seguimiento',
     description:
-      'Envía un comunicado a toda la institución o a un aula, y mira quién ya lo leyó y quién no',
+      'Envía un comunicado a toda la institución o a un grupo, y mira quién ya lo leyó y quién no',
   },
   {
     icon: FileSpreadsheet,
@@ -65,10 +65,10 @@ export default function Features() {
 
         <Reveal delay={160}>
           <p className="mt-14 text-center text-sm text-ink-faint">
-            <span className="font-medium text-ink-soft">Próximamente:</span> asistencia de docentes, personal y empresas pequeñas
+            <span className="font-medium text-ink-soft">Próximamente:</span> asistencia del personal y de empresas pequeñas
             <span aria-hidden="true"> · </span>
             <a
-              href={whatsappLink('Hola, quiero que me avisen cuando esté lista la asistencia de docentes, personal y empresas')}
+              href={whatsappLink('Hola, quiero que me avisen cuando esté lista la asistencia del personal y de empresas')}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-brand underline-offset-4 hover:underline"
