@@ -1,9 +1,11 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import { ListChecks, ListOrdered, LogIn, LogOut, Megaphone, Radio } from 'lucide-react'
 import Logo from './Logo'
+import controlVivoAntes from '../assets/screenshots/control-vivo-antes.webp'
+import controlVivoLlega from '../assets/screenshots/control-vivo-llega.webp'
 
-// Ilustración de la portada: el panel "Control en vivo" en una laptop y el aviso que le llega al apoderado.
-// El panel copia el sistema real (mismos colores, tarjetas, etiquetas y filas) pero con lo mínimo, para que se lea de un vistazo.
+// Ilustración de la portada: capturas REALES del panel "Control en vivo" del sistema en una laptop y el aviso que le llega al apoderado.
+// Son dos capturas del mismo panel: antes y después de que Camila pasa su tarjeta (el contador sube de 58 a 59 y ella queda arriba).
+// Si cambia el diseño de esa pantalla del sistema, hay que volver a capturarlas (src/assets/screenshots/control-vivo-*.webp).
 // Todo se mide en "em" y el escenario ocupa siempre 60 em de ancho (ver .hero-visual en index.css),
 // así que la composición completa se encoge o crece junta, igual que una imagen.
 
@@ -13,29 +15,14 @@ const LLEGADA = 1900
 /** Retraso de la animación de entrada de una pieza (y cuánto sube al aparecer, si no es lo normal) */
 const retraso = (ms: number, sube?: string) => ({ '--d': `${ms}ms`, ...(sube ? { '--y': sube } : {}) }) as CSSProperties
 
-const accesos = [
-  { initials: 'CT', name: 'Camila Torres', detail: '4°B · Puerta principal', time: '07:38', tint: 'bg-[#FDEBEB] text-[#C51F1F]', nuevo: true, ms: LLEGADA },
-  { initials: 'BS', name: 'Bruno Salazar', detail: '3°B · Puerta principal', time: '07:36', tint: 'bg-[#EEE9FB] text-[#6D4FC2]', ms: 1200 },
-  { initials: 'AG', name: 'Alessia Gamboa', detail: '4°A · Puerta principal', time: '07:33', tint: 'bg-[#EAF1FE] text-[#2563EB]', ms: 1330 },
-]
-
-/** Etiqueta pequeña en mayúsculas, igual que .label-mono del sistema */
-const etiqueta = 'font-mono font-medium uppercase tracking-[0.14em] text-[#9A9CA3]'
-
 export default function HeroVisual() {
-  // Antes de LLEGADA el panel muestra 93 entradas, cuando llega Camila pasa a 94. Con "reducir movimiento" ya aparece armado.
+  // Antes de LLEGADA se ve la captura sin Camila, cuando llega se funde con la captura donde ya está. Con "reducir movimiento" ya aparece armado.
   const [llego, setLlego] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
     if (llego) return
     const t = window.setTimeout(() => setLlego(true), LLEGADA)
     return () => window.clearTimeout(t)
   }, [llego])
-
-  const stats = [
-    { icon: LogIn, label: 'Entradas hoy', value: llego ? '94' : '93', cambia: true },
-    { icon: LogOut, label: 'Salidas hoy', value: '0' },
-    { icon: Radio, label: 'Tardanzas', value: '0' },
-  ]
 
   return (
     <div
@@ -44,97 +31,30 @@ export default function HeroVisual() {
       aria-label="Panel de asistencia en vivo en una laptop y, en un celular, el aviso al apoderado: Camila ingresó, llegó a la institución a las 07:38"
     >
       <div className="hero-visual-stage relative aspect-[60/44] w-full select-none" aria-hidden="true">
-        {/* Laptop */}
+        {/* Laptop con capturas reales del sistema */}
         <div
-          className="hv-sube absolute left-0 top-[7em] w-[48em]"
+          className="hv-sube absolute left-0 top-[7em] w-[45em]"
           style={{ filter: 'drop-shadow(0 2.4em 2.2em rgba(31,27,24,0.16))', ...retraso(100) }}
         >
-          <div className="mx-auto w-[43.2em] rounded-[1.3em] bg-ink p-[0.6em]">
-            <div className="flex aspect-[16/10] overflow-hidden rounded-[0.8em] bg-[#FAFAFB] text-[#17181A]">
-              {/* Menú lateral */}
-              <div className="w-[11.6em] shrink-0 border-r border-[#E9EAEC] bg-white px-[0.9em] py-[1em]">
-                <div className="mb-[1.3em] flex items-center gap-[0.5em]">
-                  <Logo className="h-[1.7em] w-[1.7em]" />
-                  <span className="text-[1.3em] font-bold tracking-tight">Willay</span>
-                </div>
-
-                <p className={`mb-[0.6em] text-[0.58em] ${etiqueta}`}>Asistencia</p>
-                <ul className="flex flex-col gap-[0.2em] text-[0.85em]">
-                  <li className="flex items-center gap-[0.6em] rounded-[0.6em] bg-[#FDEBEB] px-[0.7em] py-[0.6em] font-semibold text-[#E02D2D]">
-                    <Radio className="h-[1.25em] w-[1.25em] shrink-0" strokeWidth={1.8} />
-                    <span className="whitespace-nowrap">Control en vivo</span>
-                    <span className="hv-vivo ml-auto h-[0.5em] w-[0.5em] shrink-0 rounded-full bg-[#E02D2D]" />
-                  </li>
-                  <li className="flex items-center gap-[0.6em] px-[0.7em] py-[0.6em] text-[#55575C]">
-                    <ListOrdered className="h-[1.25em] w-[1.25em] shrink-0" strokeWidth={1.8} />
-                    Historial
-                  </li>
-                  <li className="flex items-center gap-[0.6em] px-[0.7em] py-[0.6em] text-[#55575C]">
-                    <ListChecks className="h-[1.25em] w-[1.25em] shrink-0" strokeWidth={1.8} />
-                    Marcaciones
-                  </li>
-                </ul>
-
-                <p className={`mb-[0.6em] mt-[1.4em] text-[0.58em] ${etiqueta}`}>Comunicación</p>
-                <ul className="text-[0.85em]">
-                  <li className="flex items-center gap-[0.6em] px-[0.7em] py-[0.6em] text-[#55575C]">
-                    <Megaphone className="h-[1.25em] w-[1.25em] shrink-0" strokeWidth={1.8} />
-                    Comunicados
-                  </li>
-                </ul>
-              </div>
-
-              {/* Contenido */}
-              <div className="min-w-0 flex-1 overflow-hidden pb-[1em] pl-[1.4em] pr-[5em] pt-[1.3em]">
-                <p className="text-[1.8em] font-bold leading-none tracking-tight">Control en vivo</p>
-                <p className="mt-[0.6em] text-[0.8em] text-[#9A9CA3]">Lecturas registradas por los lectores de las puertas</p>
-
-                <div className="mt-[1.2em] grid grid-cols-3 gap-[0.8em]">
-                  {stats.map(({ icon: Icon, label, value, cambia }, i) => (
-                    <div
-                      key={label}
-                      className="hv-sube rounded-[0.9em] border border-[#E9EAEC] bg-white px-[1em] py-[0.9em]"
-                      style={retraso(800 + i * 120, '0.7em')}
-                    >
-                      <Icon className="h-[1.3em] w-[1.3em] text-[#55575C]" strokeWidth={1.7} />
-                      <p className={`mt-[0.9em] whitespace-nowrap text-[0.56em] ${etiqueta}`}>{label}</p>
-                      <p
-                        key={value}
-                        className={`mt-[0.4em] origin-left text-[2.2em] font-bold leading-none tracking-tight ${cambia && llego ? 'hv-pop' : ''}`}
-                      >
-                        {value}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-[1em] rounded-[0.9em] border border-[#E9EAEC] bg-white px-[1.2em] pb-[0.6em] pt-[1em]">
-                  <p className="text-[1.1em] font-bold tracking-tight">Flujo de accesos</p>
-                  <p className="mb-[0.7em] mt-[0.25em] text-[0.74em] text-[#9A9CA3]">{llego ? 94 : 93} lecturas registradas hoy</p>
-                  <ul>
-                    {accesos.map(({ initials, name, detail, time, tint, nuevo, ms }) => (
-                      <li
-                        key={name}
-                        style={retraso(ms)}
-                        className={`hv-entra -mx-[0.5em] flex items-center gap-[0.9em] rounded-[0.7em] px-[0.5em] py-[0.6em] ${nuevo ? 'bg-[#FEF6F6]' : ''}`}
-                      >
-                        <span className={`flex h-[3.2em] w-[3.2em] shrink-0 items-center justify-center rounded-full text-[0.7em] font-bold ${tint}`}>
-                          {initials}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-[0.98em] font-semibold leading-tight">{name}</span>
-                          <span className="mt-[0.25em] block whitespace-nowrap font-mono text-[0.62em] text-[#9A9CA3]">{detail}</span>
-                        </span>
-                        <span className="inline-flex items-center gap-[0.4em] text-[0.8em] font-semibold text-[#1F9D55]">
-                          <LogIn className="h-[1.05em] w-[1.05em]" strokeWidth={2} />
-                          Entrada
-                        </span>
-                        <span className="w-[3.4em] text-right font-mono text-[0.9em] font-semibold">{time}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+          <div className="mx-auto w-[42em] rounded-[1.3em] bg-ink p-[0.6em]">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[0.8em] bg-white">
+              <img
+                src={controlVivoAntes}
+                alt=""
+                width={1280}
+                height={800}
+                fetchPriority="high"
+                draggable={false}
+                className="absolute inset-0 h-full w-full"
+              />
+              <img
+                src={controlVivoLlega}
+                alt=""
+                width={1280}
+                height={800}
+                draggable={false}
+                className={`absolute inset-0 h-full w-full transition-opacity duration-500 ease-out motion-reduce:transition-none ${llego ? 'opacity-100' : 'opacity-0'}`}
+              />
             </div>
           </div>
           {/* Base de la laptop */}
