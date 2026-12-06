@@ -1,34 +1,45 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import Logo from './Logo'
+import loginSistema from '../assets/screenshots/login-sistema.webp'
 import controlVivoAntes from '../assets/screenshots/control-vivo-antes.webp'
 import controlVivoLlega from '../assets/screenshots/control-vivo-llega.webp'
 
-// Ilustración de la portada: capturas REALES del panel "Control en vivo" del sistema en una laptop y el aviso que le llega al apoderado.
-// Son dos capturas del mismo panel: antes y después de que Camila pasa su tarjeta (el contador sube de 58 a 59 y ella queda arriba).
-// Si cambia el diseño de esa pantalla del sistema, hay que volver a capturarlas (src/assets/screenshots/control-vivo-*.webp).
+// Ilustración de la portada: capturas REALES del sistema en una laptop y el aviso que le llega al apoderado.
+// La laptop cuenta una secuencia con 3 capturas: el login, el panel "Control en vivo" y ese mismo panel después de que Camila pasa su tarjeta
+// (el contador sube de 58 a 59 y ella queda arriba). Se apilan y cada una se funde sobre la anterior.
+// Si cambia el diseño de esas pantallas del sistema, hay que volver a capturarlas (src/assets/screenshots/login-sistema.webp y control-vivo-*.webp).
 // Todo se mide en "em" y el escenario ocupa siempre 60 em de ancho (ver .hero-visual en index.css),
 // así que la composición completa se encoge o crece junta, igual que una imagen.
 
+/** Momento (ms desde que carga la página) en que el login da paso al panel "Control en vivo" */
+const PANEL = 1700
+
 /** Momento (ms desde que carga la página) en que Camila pasa su tarjeta: sube el contador y después llega el aviso al celular */
-const LLEGADA = 1900
+const LLEGADA = 3500
 
 /** Retraso de la animación de entrada de una pieza (y cuánto sube al aparecer, si no es lo normal) */
 const retraso = (ms: number, sube?: string) => ({ '--d': `${ms}ms`, ...(sube ? { '--y': sube } : {}) }) as CSSProperties
 
 export default function HeroVisual() {
-  // Antes de LLEGADA se ve la captura sin Camila, cuando llega se funde con la captura donde ya está. Con "reducir movimiento" ya aparece armado.
-  const [llego, setLlego] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  // Etapa 0: login. Etapa 1: panel sin Camila (desde PANEL). Etapa 2: panel con Camila (desde LLEGADA). Con "reducir movimiento" ya aparece armado.
+  const [reducido] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [etapa, setEtapa] = useState(reducido ? 2 : 0)
   useEffect(() => {
-    if (llego) return
-    const t = window.setTimeout(() => setLlego(true), LLEGADA)
-    return () => window.clearTimeout(t)
-  }, [llego])
+    if (reducido) return
+    // Los dos temporizadores corren desde la carga y no se reinician al cambiar de etapa
+    const t1 = window.setTimeout(() => setEtapa(1), PANEL)
+    const t2 = window.setTimeout(() => setEtapa(2), LLEGADA)
+    return () => {
+      window.clearTimeout(t1)
+      window.clearTimeout(t2)
+    }
+  }, [reducido])
 
   return (
     <div
       className="hero-visual w-full"
       role="img"
-      aria-label="Panel de asistencia en vivo en una laptop y, en un celular, el aviso al apoderado: Camila ingresó, llegó a la institución a las 07:38"
+      aria-label="El ingreso al sistema y su panel de asistencia en vivo en una laptop y, en un celular, el aviso al apoderado: Camila ingresó, llegó a la institución a las 07:38"
     >
       <div className="hero-visual-stage relative aspect-[60/44] w-full select-none" aria-hidden="true">
         {/* Laptop con capturas reales del sistema */}
@@ -39,7 +50,7 @@ export default function HeroVisual() {
           <div className="mx-auto w-[42em] rounded-[1.3em] bg-ink p-[0.6em]">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[0.8em] bg-white">
               <img
-                src={controlVivoAntes}
+                src={loginSistema}
                 alt=""
                 width={1280}
                 height={800}
@@ -48,12 +59,20 @@ export default function HeroVisual() {
                 className="absolute inset-0 h-full w-full"
               />
               <img
+                src={controlVivoAntes}
+                alt=""
+                width={1280}
+                height={800}
+                draggable={false}
+                className={`absolute inset-0 h-full w-full transition-opacity duration-500 ease-out motion-reduce:transition-none ${etapa >= 1 ? 'opacity-100' : 'opacity-0'}`}
+              />
+              <img
                 src={controlVivoLlega}
                 alt=""
                 width={1280}
                 height={800}
                 draggable={false}
-                className={`absolute inset-0 h-full w-full transition-opacity duration-500 ease-out motion-reduce:transition-none ${llego ? 'opacity-100' : 'opacity-0'}`}
+                className={`absolute inset-0 h-full w-full transition-opacity duration-500 ease-out motion-reduce:transition-none ${etapa >= 2 ? 'opacity-100' : 'opacity-0'}`}
               />
             </div>
           </div>
