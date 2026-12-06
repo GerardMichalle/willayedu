@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react'
+import { BatteryFull, Camera, Flashlight, SignalHigh, Wifi } from 'lucide-react'
 import Logo from './Logo'
 import loginSistema from '../assets/screenshots/login-sistema.webp'
 import controlVivoAntes from '../assets/screenshots/control-vivo-antes.webp'
@@ -90,14 +91,21 @@ export default function HeroVisual() {
           <div className="relative h-full overflow-hidden rounded-[2.5em] bg-gradient-to-b from-brand-soft-2 via-brand-soft to-white">
             <span className="absolute left-1/2 top-[1em] h-[1.3em] w-[5.2em] -translate-x-1/2 rounded-full bg-ink" />
 
-            <div className="absolute inset-x-0 top-[3.6em] text-center">
+            {/* Barra de estado */}
+            <div className="absolute right-[1.8em] top-[1.1em] flex items-center gap-[0.4em] text-ink-soft">
+              <Wifi className="h-[1.1em] w-[1.1em]" strokeWidth={2.2} />
+              <SignalHigh className="h-[1.1em] w-[1.1em]" strokeWidth={2.2} />
+              <BatteryFull className="h-[1.2em] w-[1.2em]" strokeWidth={2} />
+            </div>
+
+            <div className="absolute inset-x-0 top-[3em] text-center">
               <p className="text-[1.15em] font-medium text-ink-soft">lunes</p>
-              <p className="mt-[0.3em] text-[4.4em] font-medium leading-none tracking-tight text-ink">07:38</p>
+              <p className="mt-[0.3em] text-[4.2em] font-medium leading-none tracking-tight text-ink">07:38</p>
             </div>
 
             {/* Aviso nuevo */}
             <div
-              className="hv-aviso absolute inset-x-[1em] top-[13.2em] rounded-[1.5em] bg-white p-[1.1em] shadow-[0_0.6em_1.6em_-0.6em_rgba(31,27,24,0.25)]"
+              className="hv-aviso absolute inset-x-[1em] top-[11.1em] rounded-[1.5em] bg-white p-[1.1em] shadow-[0_0.6em_1.6em_-0.6em_rgba(31,27,24,0.25)]"
               style={retraso(LLEGADA + 250)}
             >
               <div className="flex items-center gap-[0.7em]">
@@ -113,7 +121,7 @@ export default function HeroVisual() {
 
             {/* Aviso anterior, más tenue */}
             <div
-              className="hv-sube absolute inset-x-[1.6em] top-[27.6em] rounded-[1.3em] bg-white/70 p-[0.95em] shadow-[0_0.4em_1.2em_-0.6em_rgba(31,27,24,0.2)]"
+              className="hv-sube absolute inset-x-[1.6em] top-[23.9em] rounded-[1.3em] bg-white/70 p-[0.95em] shadow-[0_0.4em_1.2em_-0.6em_rgba(31,27,24,0.2)]"
               style={retraso(LLEGADA + 900, '0.8em')}
             >
               <div className="flex items-center gap-[0.6em]">
@@ -124,7 +132,16 @@ export default function HeroVisual() {
                 <span className="ml-auto text-[0.95em] text-ink-faint">hace 2 h</span>
               </div>
               <p className="mt-[0.6em] text-[1.2em] font-semibold leading-tight text-ink">Comunicado nuevo</p>
+              <p className="mt-[0.2em] text-[1.1em] leading-snug text-ink-soft">Mañana el ingreso es a las 8:00</p>
             </div>
+
+            {/* Accesos de la pantalla de bloqueo */}
+            <span className="absolute bottom-[1.9em] left-[1.8em] flex h-[2.8em] w-[2.8em] items-center justify-center rounded-full bg-ink/80 text-white">
+              <Flashlight className="h-[1.4em] w-[1.4em]" strokeWidth={1.9} />
+            </span>
+            <span className="absolute bottom-[1.9em] right-[1.8em] flex h-[2.8em] w-[2.8em] items-center justify-center rounded-full bg-ink/80 text-white">
+              <Camera className="h-[1.4em] w-[1.4em]" strokeWidth={1.9} />
+            </span>
 
             <span className="absolute bottom-[1em] left-1/2 h-[0.4em] w-[6.4em] -translate-x-1/2 rounded-full bg-ink/70" />
           </div>
