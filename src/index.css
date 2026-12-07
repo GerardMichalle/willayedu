@@ -259,9 +259,56 @@
   /* Pantalla "Mi perfil" del celular: baja sola un poco, como cuando alguien desliza para ver su tarjeta y su asistencia */
   .perfil-baja { animation: perfil-baja 2.6s cubic-bezier(0.45, 0, 0.2, 1) 1s forwards; }
 
+  /* Pantalla del escáner de QR (igual que en la app, ver EscanerContinuo.tsx del sistema): el visor deja limpio el centro
+     y oscurece todo lo de afuera con una sombra enorme; al leer se marca en verde un instante */
+  .esc-visor { border-radius: 26px; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.62); outline: 3px solid transparent; transition: outline-color 0.12s ease; }
+  .esc-visor > i { position: absolute; width: 34px; height: 34px; border: 4px solid #e02d2d; }
+  .esc-visor-ok { outline-color: #1f9d55; animation: esc-enfoca 0.26s ease-out; }
+  .esc-linea { position: absolute; left: 12px; right: 12px; top: 10px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, #e02d2d, transparent); opacity: 0.85; animation: esc-linea 1.8s ease-in-out infinite alternate; }
+  .esc-vivo { position: relative; }
+  .esc-vivo::after { content: ''; position: absolute; inset: -4px; border-radius: 999px; border: 2px solid #e02d2d; opacity: 0; animation: esc-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+  /* La persona acerca su credencial o su celular, se queda quieta mientras se lee y se va (dura lo mismo que ESC_CICLO_MS) */
+  .esc-tarjeta { animation: esc-tarjeta 2.4s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+
+  /* Escáner de documentos (igual que en la app, ver pages/escaner del sistema): la imagen de la cámara se acomoda, el aviso
+     y las pantallas entran con un fundido corto, destello al tomar la foto, franja mientras se lee y cada renglón se marca */
+  .doc-acomoda { animation: doc-acomoda 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+  .doc-aparece { animation: doc-aparece 0.3s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+  .doc-pop { animation: doc-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+  .doc-destello { opacity: 0; animation: doc-destello 0.32s ease-out; }
+  .doc-lee { background: linear-gradient(to bottom, transparent 40%, rgba(224, 45, 45, 0.26) 50%, transparent 60%); animation: doc-lee 1.6s ease-in-out infinite alternate; }
+  .doc-renglon { animation: doc-renglon 1.3s ease-out backwards; }
+  .doc-toque { animation: doc-toque 0.6s ease-out both; }
+  .doc-aviso { animation: doc-aviso 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+
+  /* Comunicados del celular: la notificación baja, se queda un momento y se va (dura lo mismo que COM_PUSH_DURA_MS) */
+  .com-push { animation: com-push 2.4s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+  /* Portada de Willay Academy: "crea tu futuro" en Instrument Serif cursiva, como en la app */
+  .acad-serif { font-family: "Instrument Serif", Georgia, serif; }
+
   @media (prefers-reduced-motion: reduce) {
-    .perfil-baja {
+    .perfil-baja,
+    .esc-linea,
+    .esc-vivo::after,
+    .esc-visor-ok,
+    .esc-tarjeta,
+    .doc-acomoda,
+    .doc-aparece,
+    .doc-pop,
+    .doc-lee,
+    .doc-renglon,
+    .doc-toque,
+    .doc-aviso,
+    .com-push {
       animation: none !important;
+    }
+
+    .doc-destello {
+      display: none;
+    }
+
+    .esc-linea {
+      top: 50%;
     }
 
     .hv-sube,
@@ -345,4 +392,87 @@
   to {
     transform: translateY(-330px);
   }
+}
+
+/* Escáner de QR del celular: la línea recorre el visor (238 px de lado menos sus márgenes) */
+@keyframes esc-linea {
+  from { transform: translateY(0); }
+  to { transform: translateY(214px); }
+}
+
+@keyframes esc-enfoca {
+  0% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes esc-ping {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  80%, 100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes esc-tarjeta {
+  0% { transform: translateY(120%); }
+  22% { transform: translateY(0); }
+  68% { transform: translateY(-2%); }
+  100% { transform: translateY(125%); }
+}
+
+/* Escáner de documentos del celular */
+@keyframes doc-acomoda {
+  from { transform: translate(12px, 16px) rotate(1.6deg) scale(1.03); }
+  to { transform: none; }
+}
+
+@keyframes doc-aparece {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes doc-pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes doc-destello {
+  from { opacity: 0.8; }
+  to { opacity: 0; }
+}
+
+@keyframes doc-lee {
+  from { transform: translateY(-48%); }
+  to { transform: translateY(48%); }
+}
+
+@keyframes doc-renglon {
+  from { background-color: rgba(29, 78, 216, 0.2); }
+  to { background-color: transparent; }
+}
+
+@keyframes doc-toque {
+  0% { opacity: 0; transform: scale(0.5); }
+  30% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+@keyframes com-push {
+  0% { opacity: 0; transform: translateY(-115%); }
+  14% { opacity: 1; transform: none; }
+  86% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-115%); }
+}
+
+/* Instrument Serif cursiva (Google Fonts, licencia SIL OFL), solo letras latinas, 22 KB: la misma de la Academia del
+   sistema. Se descarga recién cuando se muestra la pantalla de la Academia en el celular */
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/academy/instrument-serif-italic-latin.woff2") format("woff2");
+}
+
+@keyframes doc-aviso {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
 }
