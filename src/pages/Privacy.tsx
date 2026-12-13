@@ -63,7 +63,7 @@ export default function Privacy() {
                       willaysoporte@gmail.com
                     </a>
                   </p>
-                  <p className="mt-2 text-ink-faint">Última actualización: 4 de diciembre de 2026</p>
+                  <p className="mt-2 text-ink-faint">Última actualización: 13 de diciembre de 2026</p>
                 </div>
               </div>
             </div>
@@ -189,10 +189,45 @@ export default function Privacy() {
                 <h3 className="mt-6 text-base font-semibold text-ink">Datos específicos de la aplicación móvil</h3>
                 <ul className="mt-3 list-disc space-y-2 pl-5">
                   <li>
-                    <strong className="text-ink">Cámara:</strong> se usa únicamente para escanear
-                    el código QR de la credencial de un estudiante al registrar asistencia. La app
-                    no guarda fotos ni video de la cámara: solo lee el texto del código QR en el
-                    momento del escaneo.
+                    <strong className="text-ink">Cámara:</strong> se usa para escanear el código QR
+                    de la credencial de un estudiante al registrar asistencia, para el escáner de
+                    documentos (hojas, DNI y carnés) y para el lector de códigos QR y de barras. Al
+                    registrar asistencia la app no guarda fotos ni video: solo lee el texto del
+                    código QR en el momento del escaneo. Las fotos del escáner se procesan en el
+                    propio celular (recorte, filtros y lectura del texto) y solo se guardan donde
+                    la persona decide: en la galería o en la carpeta de descargas del celular
+                    (carpeta Willay), o en la app con la que elige compartirlas. Willay no recibe
+                    ni guarda en sus servidores las fotos ni los documentos escaneados.
+                  </li>
+                  <li>
+                    <strong className="text-ink">Escáner sin cuenta:</strong> el escáner se puede
+                    usar sin crear una cuenta ni iniciar sesión, y en ese caso no nos da ningún
+                    dato personal.
+                  </li>
+                  <li>
+                    <strong className="text-ink">Archivos del celular:</strong> si la persona elige
+                    una imagen o un PDF de su celular (por ejemplo, para escanear desde la galería,
+                    leer un código de una imagen o convertir un PDF a Word), el archivo se abre y
+                    se procesa solo en el celular y no se envía a Willay.
+                  </li>
+                  <li>
+                    <strong className="text-ink">Micrófono:</strong> solo se usa en la herramienta
+                    Dictar del escáner, cuando la persona toca el botón del micrófono, y la app pide
+                    el permiso la primera vez. El reconocimiento de voz lo hace el servicio de voz
+                    de Android que el celular tenga configurado (normalmente el de Google), que
+                    puede procesar el audio según su propia política de privacidad. Willay no
+                    graba, no guarda ni recibe el audio. El texto reconocido se queda en el celular
+                    mientras la app está abierta, salvo que la persona lo copie, lo comparta o lo
+                    guarde como Word.
+                  </li>
+                  <li>
+                    <strong className="text-ink">Lector de texto y de códigos:</strong> la función A
+                    texto, la lectura de hojas escaneadas y el lector de códigos usan Google ML Kit,
+                    que viene dentro de la app y funciona en el celular. Las imágenes y el texto no
+                    salen del celular. ML Kit puede enviar a Google datos técnicos de uso (modelo y
+                    sistema del celular, versión de la app, rendimiento y errores, con un
+                    identificador de la instalación) para su diagnóstico, según la documentación de
+                    Google.
                   </li>
                   <li>
                     <strong className="text-ink">Notificaciones push:</strong> si el usuario las
@@ -401,6 +436,11 @@ export default function Privacy() {
                         <td className="border-b border-line px-4 py-3 align-top">Google Firebase Cloud Messaging y el servicio de notificaciones de tu navegador</td>
                         <td className="border-b border-line px-4 py-3 align-top">Entregar notificaciones push a la app Android y al navegador</td>
                         <td className="border-b border-line px-4 py-3 align-top">Identificador del dispositivo o del navegador, título y texto del aviso</td>
+                      </tr>
+                      <tr>
+                        <td className="border-b border-line px-4 py-3 align-top">Google ML Kit (incluido en la app Android)</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Leer en el celular el texto de las hojas escaneadas y los códigos QR y de barras</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Datos técnicos de uso (modelo y sistema del celular, versión de la app, rendimiento y errores, identificador de la instalación). No recibe las imágenes ni el texto</td>
                       </tr>
                       <tr>
                         <td className="px-4 py-3 align-top">Resend</td>
