@@ -221,6 +221,18 @@ export default function Privacy() {
                     guarde como Word.
                   </li>
                   <li>
+                    <strong className="text-ink">Escuchar:</strong> la lectura en voz alta del texto
+                    escaneado usa el motor de voz de Android del propio celular, con una voz que
+                    funciona sin internet. Willay no recibe el texto ni el audio.
+                  </li>
+                  <li>
+                    <strong className="text-ink">Traducir:</strong> la traducción del texto escaneado
+                    se hace en el celular con Google ML Kit, que también reconoce el idioma del
+                    texto. La primera vez que se usa un idioma, la app pide permiso y descarga de
+                    Google su paquete de traducción (unos 30 MB), que queda guardado en el celular y
+                    se puede quitar desde la misma app. El texto que se traduce no sale del celular.
+                  </li>
+                  <li>
                     <strong className="text-ink">Lector de texto y de códigos:</strong> la función A
                     texto, la lectura de hojas escaneadas y el lector de códigos usan Google ML Kit,
                     que viene dentro de la app y funciona en el celular. Las imágenes y el texto no
@@ -439,8 +451,8 @@ export default function Privacy() {
                       </tr>
                       <tr>
                         <td className="border-b border-line px-4 py-3 align-top">Google ML Kit (incluido en la app Android)</td>
-                        <td className="border-b border-line px-4 py-3 align-top">Leer en el celular el texto de las hojas escaneadas y los códigos QR y de barras</td>
-                        <td className="border-b border-line px-4 py-3 align-top">Datos técnicos de uso (modelo y sistema del celular, versión de la app, rendimiento y errores, identificador de la instalación). No recibe las imágenes ni el texto</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Leer en el celular el texto de las hojas escaneadas y los códigos QR y de barras, reconocer el idioma del texto y traducirlo, y descargar los paquetes de idiomas</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Datos técnicos de uso (modelo y sistema del celular, versión de la app, rendimiento y errores, identificador de la instalación) y el pedido del paquete de idioma que se descarga. No recibe las imágenes ni el texto</td>
                       </tr>
                       <tr>
                         <td className="px-4 py-3 align-top">Resend</td>
