@@ -15,11 +15,12 @@ const points = [
   { icon: FileSpreadsheet, text: 'Reportes listos para exportar cuando los necesites' },
 ]
 
-const floatingBadges = [
-  { text: 'Entrada registrada · 07:38', className: 'left-2 top-3 lg:left-[-2%] lg:top-[24%]', delay: '0s' },
-  { text: 'Aviso enviado', className: 'right-2 top-3 lg:right-[-2%] lg:top-[46%]', delay: '1.2s' },
-  { text: 'Comunicado enviado', className: 'left-2 bottom-3 lg:left-[1%] lg:bottom-[18%]', delay: '2.4s' },
-  { text: '98% de asistencia hoy', className: 'right-2 bottom-16 lg:right-[3%] lg:bottom-[9%]', delay: '0.6s' },
+// Dónde va cada burbuja sobre la captura (las mismas 4 posiciones en todas): no tapan "Ver en detalle" ni las flechas
+const badgeSpots = [
+  { className: 'left-2 top-3 lg:left-[-3%] lg:top-[14%]', delay: '0s' },
+  { className: 'right-2 top-[27%] lg:right-[-4%] lg:top-[33%]', delay: '1.2s' },
+  { className: 'left-2 bottom-3 lg:left-[-1%] lg:bottom-[5%]', delay: '2.4s' },
+  { className: 'right-2 bottom-14 lg:right-[-2%] lg:bottom-[24%]', delay: '0.6s' },
 ]
 
 const slides = [
@@ -27,21 +28,25 @@ const slides = [
     src: panelPrincipalScreenshot,
     label: 'Vista de control en vivo',
     alt: 'Vista de control en vivo de Willay mostrando asistencia, comunicados y documentos del día',
+    badges: ['Entrada registrada · 07:38', 'Aviso enviado', 'Comunicado enviado', '98% de asistencia hoy'],
   },
   {
     src: modoProfesorScreenshot,
     label: 'Vista del personal',
     alt: 'Panel del personal en Willay con asistencia en vivo y acciones rápidas del grupo',
+    badges: ['Tu grupo en tiempo real', 'Conducta registrada', 'Comunicado al grupo', 'Notas subidas'],
   },
   {
     src: modoLibretasScreenshot,
     label: 'Documentos (módulo opcional)',
     alt: 'Carga de documentos digitales por el personal en Willay, un módulo opcional',
+    badges: ['Documento subido', 'Responsable avisado', 'PDF o imagen', 'Ordenado por bimestre'],
   },
   {
     src: modoEstudianteScreenshot,
     label: 'Vista del usuario',
     alt: 'Perfil del usuario en Willay con tarjeta digital, código QR y asistencia',
+    badges: ['Tarjeta digital con QR', 'Código que se renueva', 'Descarga tu QR', 'Asistencia del mes'],
   },
 ]
 
@@ -91,27 +96,28 @@ function ShowcaseCarousel() {
       onBlur={() => setIsPaused(false)}
     >
       <div key={slide.label} className="animate-gallery-fade lg:pt-8">
-        <MockupFrame
-          src={slide.src}
-          label={slide.label}
-          alt={slide.alt}
-          aspect="aspect-[1901/904]"
-          zoomable
-          onZoomChange={setIsZoomOpen}
-        />
-      </div>
+        <div className="relative">
+          <MockupFrame
+            src={slide.src}
+            label={slide.label}
+            alt={slide.alt}
+            aspect="aspect-[1901/904]"
+            zoomable
+            onZoomChange={setIsZoomOpen}
+          />
 
-      {index === 0 &&
-        floatingBadges.map((badge) => (
-          <div
-            key={badge.text}
-            aria-hidden="true"
-            className={`animate-float absolute z-40 rounded-xl border border-line bg-white px-3 py-2 text-[11px] font-medium text-ink shadow-lg shadow-ink/5 lg:px-4 lg:py-2.5 lg:text-xs ${badge.className}`}
-            style={{ animationDelay: badge.delay }}
-          >
-            {badge.text}
-          </div>
-        ))}
+          {slide.badges.map((text, i) => (
+            <div
+              key={text}
+              aria-hidden="true"
+              className={`animate-float pointer-events-none absolute z-40 rounded-xl border border-line bg-white px-3 py-2 text-[11px] font-medium text-ink shadow-lg shadow-ink/5 lg:px-4 lg:py-2.5 lg:text-xs ${badgeSpots[i].className}`}
+              style={{ animationDelay: badgeSpots[i].delay }}
+            >
+              {text}
+            </div>
+          ))}
+        </div>
+      </div>
 
       <div className="relative z-10 mt-5 flex items-center justify-center gap-4">
         <button
