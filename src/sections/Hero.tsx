@@ -1,5 +1,5 @@
 import { type MouseEvent } from 'react'
-import { FileSpreadsheet, ScanLine, Smartphone } from 'lucide-react'
+import { ArrowRight, FileSpreadsheet, PenLine, ScanLine, Smartphone } from 'lucide-react'
 import Container from '../components/Container'
 import Button from '../components/Button'
 import HeroVisual from '../components/HeroVisual'
@@ -23,6 +23,17 @@ export default function Hero() {
       <Container className="relative grid items-center gap-16 max-sm:gap-4 lg:grid-cols-2 lg:gap-12">
         <div>
           <Reveal>
+            <a
+              href="#editor"
+              className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-white py-1.5 pl-1.5 pr-4 text-sm text-ink-soft shadow-sm transition-colors hover:border-brand/40"
+            >
+              <span className="rounded-full bg-brand px-2.5 py-0.5 text-xs font-semibold text-white">Nuevo</span>
+              Willay Editor para tus PDF
+              <ArrowRight className="h-4 w-4 text-brand" strokeWidth={2} aria-hidden="true" />
+            </a>
+          </Reveal>
+
+          <Reveal>
             <h1 className="mt-6 text-4xl font-medium leading-[1.08] text-ink sm:text-5xl lg:text-[3.4rem]">
               Todo el control de tu institución en un solo lugar
             </h1>
@@ -39,6 +50,9 @@ export default function Hero() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="#plataforma" onClick={scrollToPlatform} variant="secondary" className="px-7 py-3.5">
                 Conocer el sistema
+              </Button>
+              <Button href="#editor" icon={PenLine} className="px-7 py-3.5">
+                Probar el editor
               </Button>
             </div>
           </Reveal>

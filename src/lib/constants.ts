@@ -20,8 +20,12 @@ export const TIKTOK_URL = 'https://tiktok.com/@willayedu'
 
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.willay.app'
 
+// Willay Editor. En desarrollo apunta al que corre en esta PC; el subdominio todavía no está publicado.
+export const EDITOR_URL = import.meta.env.DEV ? 'http://127.0.0.1:5300/' : 'https://editor.willayedu.com'
+
 export const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },
+  { label: 'Editor PDF', href: '#editor' },
   { label: 'Características', href: '#caracteristicas' },
   { label: 'Cómo funciona', href: '#como-funciona' },
   { label: 'Academia', href: '#academy' },
