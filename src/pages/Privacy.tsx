@@ -63,7 +63,7 @@ export default function Privacy() {
                       willaysoporte@gmail.com
                     </a>
                   </p>
-                  <p className="mt-2 text-ink-faint">Última actualización: 13 de diciembre de 2026</p>
+                  <p className="mt-2 text-ink-faint">Última actualización: 23 de diciembre de 2026</p>
                 </div>
               </div>
             </div>
@@ -535,7 +535,25 @@ export default function Privacy() {
               </section>
 
               <section>
-                <h2 className="text-xl font-medium text-ink sm:text-2xl">11. Contacto</h2>
+                <h2 className="text-xl font-medium text-ink sm:text-2xl">11. Willay Editor</h2>
+                <p className="mt-3">
+                  Willay Editor (editor.willayedu.com) es un editor de PDF que funciona dentro de tu
+                  navegador y no pide cuenta. Tus documentos se procesan en tu equipo y no se envían
+                  a Willay. Los borradores, el contador de documentos gratis y, si eliges
+                  recordarla, tu firma se guardan solo en ese navegador: puedes eliminar los
+                  borradores desde el panel del editor o borrar todo desde los datos del navegador.
+                </p>
+                <p className="mt-3">
+                  Como en cualquier sitio web, el proveedor de alojamiento (Vercel) puede registrar
+                  datos técnicos de la visita, como la dirección IP y el navegador. Si pides
+                  soporte, recibimos lo que escribas en tu correo o mensaje. El asistente de
+                  inteligencia artificial todavía no está disponible; actualizaremos esta política
+                  antes de activarlo.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-medium text-ink sm:text-2xl">12. Contacto</h2>
                 <p className="mt-3">
                   Willay Support SAC, con atención en Lima, Perú.
                   <br />
