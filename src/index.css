@@ -256,6 +256,14 @@
   .hv-celular { animation: hv-celular 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) backwards; }
   .hv-aviso { animation: hv-aviso 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) backwards; }
 
+  /* Portada, escena del editor: la captura con el cambio ya hecho se va descubriendo sobre la anterior. El título aparece
+     letra por letra y la firma avanza junto con el cursor, que recorre los mismos puntos con los que se dibujó */
+  .hv-escribe { animation: hv-escribe 1.05s steps(8) 0.2s both; }
+  .hv-firma { animation: hv-firma 1.8s linear both; }
+  .hv-traza { animation: hv-traza 1.8s linear both; }
+  .hv-clic { animation: hv-clic 0.45s ease-out both; }
+  .hv-llena { transform-origin: 0 50%; animation: hv-llena linear both; }
+
   /* Pantalla "Mi perfil" del celular: baja sola un poco, como cuando alguien desliza para ver su tarjeta y su asistencia */
   .perfil-baja { animation: perfil-baja 2.6s cubic-bezier(0.45, 0, 0.2, 1) 1s forwards; }
 
@@ -313,7 +321,11 @@
 
     .hv-sube,
     .hv-celular,
-    .hv-aviso {
+    .hv-aviso,
+    .hv-escribe,
+    .hv-firma,
+    .hv-traza,
+    .hv-clic {
       animation: none !important;
     }
   }
@@ -386,6 +398,48 @@
     opacity: 1;
     transform: none;
   }
+}
+
+@keyframes hv-escribe {
+  from { clip-path: inset(38% 51.4% 56% 48.6%); }
+  to { clip-path: inset(38% 40.8% 56% 48.6%); }
+}
+
+@keyframes hv-firma {
+  from { clip-path: inset(33% 64% 46.5% 33%); }
+  to { clip-path: inset(33% 34.9% 46.5% 33%); }
+}
+
+@keyframes hv-traza {
+  0.0% { transform: translate(14.69em, 11.94em); }
+  7.1% { transform: translate(15.53em, 9.92em); }
+  12.8% { transform: translate(16.2em, 9.2em); }
+  16.4% { transform: translate(16.62em, 10.49em); }
+  18.6% { transform: translate(16.87em, 12.28em); }
+  24.3% { transform: translate(17.54em, 11.04em); }
+  30.0% { transform: translate(18.22em, 10.26em); }
+  33.6% { transform: translate(18.64em, 11.32em); }
+  37.1% { transform: translate(19.06em, 12.05em); }
+  42.8% { transform: translate(19.73em, 11.16em); }
+  47.1% { transform: translate(20.23em, 10.71em); }
+  50.7% { transform: translate(20.65em, 11.49em); }
+  55.7% { transform: translate(21.24em, 11.83em); }
+  61.4% { transform: translate(21.91em, 11.04em); }
+  65.7% { transform: translate(22.42em, 10.88em); }
+  70.0% { transform: translate(22.92em, 11.61em); }
+  77.1% { transform: translate(23.76em, 11.61em); }
+  87.1% { transform: translate(24.94em, 11.04em); }
+  100.0% { transform: translate(26.45em, 10.6em); }
+}
+
+@keyframes hv-llena {
+  from { transform: scaleX(var(--de)); }
+  to { transform: scaleX(var(--a)); }
+}
+
+@keyframes hv-clic {
+  from { opacity: 0.55; transform: scale(0.3); }
+  to { opacity: 0; transform: scale(1.5); }
 }
 
 @keyframes perfil-baja {
