@@ -58,12 +58,12 @@ export default function Privacy() {
                 <div className="text-sm leading-relaxed text-ink-soft">
                   <p className="font-medium text-ink">Información del proveedor</p>
                   <p className="mt-1">
-                    Willay es operada por Willay Support SAC, con atención en Lima, Perú. Contacto:{' '}
+                    Willay es un servicio con atención en Lima, Perú. Contacto:{' '}
                     <a href="mailto:willaysoporte@gmail.com" className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
                       willaysoporte@gmail.com
                     </a>
                   </p>
-                  <p className="mt-2 text-ink-faint">Última actualización: 23 de diciembre de 2026</p>
+                  <p className="mt-2 text-ink-faint">Última actualización: 24 de diciembre de 2026</p>
                 </div>
               </div>
             </div>
@@ -72,7 +72,7 @@ export default function Privacy() {
               <section>
                 <h2 className="text-xl font-medium text-ink sm:text-2xl">1. Alcance</h2>
                 <p className="mt-3">
-                  En esta política, «Willay» es Willay Support SAC, con atención en Lima, Perú. La
+                  En esta política, «Willay» es quien ofrece este servicio, con atención en Lima, Perú. La
                   política aplica a los sitios web de Willay (willay.app y willayedu.com) y a la
                   aplicación móvil Willay para Android, usados por personal administrativo,
                   docentes, estudiantes y apoderados de las instituciones que contratan la
@@ -555,7 +555,7 @@ export default function Privacy() {
               <section>
                 <h2 className="text-xl font-medium text-ink sm:text-2xl">12. Contacto</h2>
                 <p className="mt-3">
-                  Willay Support SAC, con atención en Lima, Perú.
+                  Willay, con atención en Lima, Perú.
                   <br />
                   Correo:{' '}
                   <a href="mailto:willaysoporte@gmail.com" className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">

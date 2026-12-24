@@ -46,12 +46,12 @@ export default function Terms() {
                 <div className="text-sm leading-relaxed text-ink-soft">
                   <p className="font-medium text-ink">Información del proveedor</p>
                   <p className="mt-1">
-                    Willay es operada por Willay Support SAC, con atención en Lima, Perú. Contacto:{' '}
+                    Willay es un servicio con atención en Lima, Perú. Contacto:{' '}
                     <a href="mailto:willaysoporte@gmail.com" className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
                       willaysoporte@gmail.com
                     </a>
                   </p>
-                  <p className="mt-2 text-ink-faint">Última actualización: 4 de diciembre de 2026</p>
+                  <p className="mt-2 text-ink-faint">Última actualización: 24 de diciembre de 2026</p>
                 </div>
               </div>
             </div>
@@ -60,14 +60,15 @@ export default function Terms() {
               <section>
                 <h2 className="text-xl font-medium text-ink sm:text-2xl">1. Quién ofrece el servicio</h2>
                 <p className="mt-3">
-                  Willay es operada por Willay Support SAC, con atención en Lima, Perú. Es un sistema
+                  Willay es un servicio con atención en Lima, Perú. Es un sistema
                   para instituciones educativas (control de asistencia por tarjeta RFID o código
                   QR, comunicados y reportes y, como módulos opcionales, notas y libretas,
                   conducta y convivencia), contratado por cada institución para su uso interno.
                   Estos Términos rigen el uso del sitio web y de la aplicación móvil Willay para
                   Android por parte del personal de la institución, docentes, estudiantes y
-                  apoderados, y el de Willay Academy, nuestra sección de cursos en línea, por
-                  parte de cualquier persona que cree una cuenta personal.
+                  apoderados; el de Willay Academy, nuestra sección de cursos en línea, por
+                  parte de cualquier persona que cree una cuenta personal; y el de Willay Editor,
+                  nuestro editor de PDF, por parte de cualquier persona.
                 </p>
               </section>
 
@@ -124,7 +125,34 @@ export default function Terms() {
               </section>
 
               <section>
-                <h2 className="text-xl font-medium text-ink sm:text-2xl">5. Permisos de la aplicación móvil</h2>
+                <h2 className="text-xl font-medium text-ink sm:text-2xl">5. Willay Editor</h2>
+                <ul className="mt-3 list-disc space-y-2 pl-5">
+                  <li>Willay Editor (editor.willayedu.com) es un editor de PDF que se puede usar gratis y sin cuenta. El plan gratis incluye 5 documentos al mes sin marca; después sigue funcionando y los documentos nuevos llevan una marca de agua de Willay.</li>
+                  <li>El plan de pago Plus, cuando esté disponible, quita la marca de agua y el límite de documentos. Antes de pagar siempre ves el precio en soles (S/) y cuánto dura el plan.</li>
+                  <li>El plan Plus se paga por adelantado, por un mes o por un año. No hay renovaciones ni cobros automáticos: al vencer, el editor vuelve al plan gratis.</li>
+                  <li>Cuando confirmamos el pago, te enviamos un enlace que activa el plan en tu equipo. El enlace es personal: no lo compartas ni lo publiques.</li>
+                  <li>Eres responsable de tener derecho a modificar los documentos que edites y de no usar el editor para falsificarlos.</li>
+                </ul>
+              </section>
+
+              <section id="devoluciones">
+                <h2 className="text-xl font-medium text-ink sm:text-2xl">6. Cambios y devoluciones</h2>
+                <ul className="mt-3 list-disc space-y-2 pl-5">
+                  <li>Puedes pedir la devolución del plan Plus de Willay Editor, mensual o anual, dentro de los 7 días calendario siguientes al pago. Te devolvemos el monto completo y el plan se desactiva.</li>
+                  <li>
+                    Para pedirla, escribe a{' '}
+                    <a href="mailto:willaysoporte@gmail.com" className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
+                      willaysoporte@gmail.com
+                    </a>{' '}
+                    con tu nombre y el número de operación de tu pago.
+                  </li>
+                  <li>Si cambias del plan mensual al anual antes de que venza, los días que te quedaban se suman al plan nuevo.</li>
+                  <li>Nada de esto limita los derechos que te reconoce el Código de Protección y Defensa del Consumidor.</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-medium text-ink sm:text-2xl">7. Permisos de la aplicación móvil</h2>
                 <p className="mt-3">
                   La app Android solicita los siguientes permisos, cada uno con un propósito
                   específico y sin uso alternativo:
@@ -144,7 +172,7 @@ export default function Terms() {
               </section>
 
               <section>
-                <h2 className="text-xl font-medium text-ink sm:text-2xl">6. Disponibilidad del servicio</h2>
+                <h2 className="text-xl font-medium text-ink sm:text-2xl">8. Disponibilidad del servicio</h2>
                 <p className="mt-3">
                   Hacemos nuestro mejor esfuerzo para mantener la plataforma disponible, pero no
                   garantizamos un funcionamiento ininterrumpido. La app móvil está diseñada para
@@ -154,7 +182,7 @@ export default function Terms() {
               </section>
 
               <section>
-                <h2 className="text-xl font-medium text-ink sm:text-2xl">7. Propiedad del contenido</h2>
+                <h2 className="text-xl font-medium text-ink sm:text-2xl">9. Propiedad del contenido</h2>
                 <p className="mt-3">
                   Los datos académicos y de asistencia que se registran en la plataforma
                   pertenecen a la institución que los generó, en su calidad de titular del banco
@@ -165,7 +193,7 @@ export default function Terms() {
               </section>
 
               <section>
-                <h2 className="text-xl font-medium text-ink sm:text-2xl">8. Limitación de responsabilidad</h2>
+                <h2 className="text-xl font-medium text-ink sm:text-2xl">10. Limitación de responsabilidad</h2>
                 <p className="mt-3">
                   Willay es una herramienta de apoyo a la gestión de asistencia y comunicación de
                   las instituciones educativas. La institución mantiene la responsabilidad final
@@ -177,7 +205,7 @@ export default function Terms() {
               </section>
 
               <section>
-                <h2 className="text-xl font-medium text-ink sm:text-2xl">9. Cambios a estos Términos</h2>
+                <h2 className="text-xl font-medium text-ink sm:text-2xl">11. Cambios a estos Términos</h2>
                 <p className="mt-3">
                   Podemos actualizar estos Términos para reflejar cambios en el servicio o en la
                   normativa aplicable. La fecha de "Última actualización" en la parte superior
@@ -187,9 +215,9 @@ export default function Terms() {
               </section>
 
               <section>
-                <h2 className="text-xl font-medium text-ink sm:text-2xl">10. Contacto</h2>
+                <h2 className="text-xl font-medium text-ink sm:text-2xl">12. Contacto</h2>
                 <p className="mt-3">
-                  Willay Support SAC, con atención en Lima, Perú.
+                  Willay, con atención en Lima, Perú.
                   <br />
                   Correo:{' '}
                   <a href="mailto:willaysoporte@gmail.com" className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
