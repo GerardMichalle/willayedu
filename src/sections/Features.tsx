@@ -2,7 +2,7 @@ import { Bell, FileSpreadsheet, LayoutGrid, Megaphone, ScanLine, ShieldCheck } f
 import Container from '../components/Container'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
-import { whatsappLink } from '../lib/constants'
+import { contactLink } from '../lib/constants'
 
 const features = [
   {
@@ -68,7 +68,7 @@ export default function Features() {
             <span className="font-medium text-ink-soft">Próximamente:</span> asistencia del personal y de empresas pequeñas
             <span aria-hidden="true"> · </span>
             <a
-              href={whatsappLink('Hola, quiero que me avisen cuando esté lista la asistencia del personal y de empresas')}
+              href={contactLink('Hola, quiero que me avisen cuando esté lista la asistencia del personal y de empresas')}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-brand underline-offset-4 hover:underline"

@@ -287,9 +287,9 @@ export default function Privacy() {
                     navegador: lo que escribes no se envía a ningún servidor.
                   </li>
                   <li>
-                    <strong className="text-ink">WhatsApp y correo:</strong> si pulsas un botón
-                    para escribirnos, se abre WhatsApp o tu aplicación de correo con un mensaje
-                    listo para enviar. Lo que compartas desde ahí se rige por las condiciones de
+                    <strong className="text-ink">Mensajes:</strong> si pulsas un botón para escribirnos,
+                    se abre Gmail, WhatsApp o tu aplicación de correo con un mensaje listo para
+                    enviar. Lo que compartas desde ahí se rige por las condiciones de
                     esos servicios.
                   </li>
                   <li>

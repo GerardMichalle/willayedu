@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import Container from '../components/Container'
 import Button from '../components/Button'
 import Reveal from '../components/Reveal'
-import { EMAIL_URL, WHATSAPP_URL } from '../lib/constants'
+import { EMAIL_URL, DEMO_URL } from '../lib/constants'
 
 export default function CTA() {
   return (
@@ -29,7 +29,7 @@ export default function CTA() {
 
             <div className="relative mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button
-                href={WHATSAPP_URL}
+                href={DEMO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="primary"

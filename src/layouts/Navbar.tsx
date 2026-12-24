@@ -3,7 +3,7 @@ import { LogIn, Menu, X } from 'lucide-react'
 import Logo from '../components/Logo'
 import Button from '../components/Button'
 import Container from '../components/Container'
-import { LOGIN_URL, NAV_LINKS, WHATSAPP_URL } from '../lib/constants'
+import { LOGIN_URL, NAV_LINKS, DEMO_URL } from '../lib/constants'
 
 const scrollToSection = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
   event.preventDefault()
@@ -101,7 +101,7 @@ export default function Navbar() {
           >
             <div className="min-w-0 overflow-hidden py-1">
               <div className="pl-3">
-                <Button href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" variant="primary" className="whitespace-nowrap px-6 py-3.5 text-[15px]">
+                <Button href={DEMO_URL} target="_blank" rel="noopener noreferrer" variant="primary" className="whitespace-nowrap px-6 py-3.5 text-[15px]">
                   Solicitar demostración
                 </Button>
               </div>
@@ -156,7 +156,7 @@ export default function Navbar() {
               <Button href={LOGIN_URL} target="_blank" rel="noopener noreferrer" variant="secondary" icon={LogIn} className="py-3.5 text-base">
                 Iniciar sesión
               </Button>
-              <Button href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" variant="primary" className="py-3.5 text-base">
+              <Button href={DEMO_URL} target="_blank" rel="noopener noreferrer" variant="primary" className="py-3.5 text-base">
                 Solicitar demostración
               </Button>
             </div>

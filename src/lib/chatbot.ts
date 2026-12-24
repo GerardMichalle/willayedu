@@ -7,9 +7,12 @@ import {
   LOGIN_URL,
   PLAY_STORE_URL,
   TIKTOK_URL,
-  WHATSAPP_URL,
+  DEMO_URL,
+  IS_PHONE,
+  WHATSAPP_NUMBER,
+  contactLink,
   emailLink,
-  whatsappLink,
+  gmailLink,
 } from './constants'
 
 // Motor del asistente: sin React ni red, solo "mensaje del usuario + estado -> respuestas + estado".
@@ -97,8 +100,15 @@ const q = (id: string, label: string, say?: string): QuickReply => ({ id, label,
 
 const stripChips = (step: BotStep): BotStep => ({ ...step, quickReplies: undefined, persist: undefined })
 
-const WHATSAPP_LINK: ChatLink = { label: 'Escribir por WhatsApp', href: WHATSAPP_URL, external: true }
-const EMAIL_LINK: ChatLink = { label: 'Escribir por correo', href: EMAIL_URL }
+// En el celular el correo ya abre su app: Gmail aparte sería el mismo botón dos veces
+const CONTACT_LINKS: ChatLink[] = [
+  ...(WHATSAPP_NUMBER
+    ? [{ label: 'Escribir por WhatsApp', href: DEMO_URL, external: true }]
+    : IS_PHONE
+      ? []
+      : [{ label: 'Escribir desde Gmail', href: DEMO_URL, external: true }]),
+  { label: 'Escribir por correo', href: EMAIL_URL },
+]
 
 // ---------------------------------------------------------------- reconocimiento de intención
 
@@ -479,14 +489,14 @@ const TOPICS: Record<string, () => BotStep[]> = {
   human: () => [
     {
       text: 'Claro 😊 Soy un asistente virtual, pero el equipo de Willay puede atenderte directamente. Elige cómo prefieres:',
-      links: [WHATSAPP_LINK, EMAIL_LINK],
+      links: CONTACT_LINKS,
       quickReplies: [q('demo', 'Prefiero dejar mis datos aquí', 'Prefiero dejar mis datos aquí')],
     },
   ],
 
   bot: () => [
     {
-      text: 'Soy el asistente virtual de Willay 🤖 Te respondo al instante lo más común, y si prefieres a una persona del equipo, te conecto por WhatsApp o correo.',
+      text: 'Soy el asistente virtual de Willay 🤖 Te respondo al instante lo más común, y si prefieres a una persona del equipo, te conecto por ' + (WHATSAPP_NUMBER ? 'WhatsApp o correo.' : 'correo.'),
       quickReplies: [q('human', 'Hablar con el equipo'), q('faq', 'Preguntas frecuentes', 'Tengo una pregunta')],
     },
   ],
@@ -628,7 +638,11 @@ function leadSummary(lead: Lead): BotStep[] {
     {
       text: 'Para que le llegue al equipo, envíala por el medio que prefieras 👇',
       links: [
-        { label: 'Enviar por WhatsApp', href: whatsappLink(message), external: true },
+        ...(WHATSAPP_NUMBER
+          ? [{ label: 'Enviar por WhatsApp', href: contactLink(message), external: true }]
+          : IS_PHONE
+            ? []
+            : [{ label: 'Enviar desde Gmail', href: gmailLink(subject, message), external: true }]),
         { label: 'Enviar por correo', href: emailLink(subject, message) },
       ],
       quickReplies: [q('done', 'Ya la envié', 'Ya la envié'), q('fix', 'Corregir mis datos'), q('faq', 'Otra pregunta', 'Tengo otra pregunta')],
@@ -721,7 +735,7 @@ function leadText(text: string, state: ChatState): Turn {
           steps: [
             {
               text: 'Parece que no logro tomar bien ese dato 😅 Mejor escríbenos directo y el equipo te atiende:',
-              links: [WHATSAPP_LINK, EMAIL_LINK],
+              links: CONTACT_LINKS,
               quickReplies: [q('faq', 'Preguntas frecuentes', 'Tengo una pregunta')],
             },
           ],
@@ -750,7 +764,7 @@ function fallback(state: ChatState): Turn {
       steps: [
         {
           text: 'Prefiero no inventarte una respuesta 🙏 Esto lo puede resolver mejor una persona del equipo:',
-          links: [WHATSAPP_LINK, EMAIL_LINK],
+          links: CONTACT_LINKS,
           quickReplies: [q('demo', 'Solicitar una demostración', 'Quiero solicitar una demostración'), q('faq', 'Preguntas frecuentes', 'Tengo una pregunta')],
         },
       ],

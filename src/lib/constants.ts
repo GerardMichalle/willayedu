@@ -4,16 +4,23 @@ export const LOGIN_URL = 'https://willay.app/login'
 export const ACADEMY_REGISTER_URL = 'https://willay.app/registro?volver=/academia/excel'
 export const ACADEMY_COURSE_URL = 'https://willay.app/academia/excel'
 
-// Número provisional: cambiarlo aquí actualiza todos los botones de WhatsApp (y el chat)
-export const WHATSAPP_NUMBER = '51999999999'
-export const whatsappLink = (message: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
-export const WHATSAPP_URL = whatsappLink('Hola, quiero solicitar una demostración de Willay')
-
 export const EMAIL = 'willaysoporte@gmail.com'
 export const EMAIL_URL = `mailto:${EMAIL}`
 export const emailLink = (subject: string, body: string) =>
   `${EMAIL_URL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+/** Correo nuevo en Gmail: muchas PC no tienen programa de correo y ahí un enlace mailto no hace nada */
+export const gmailLink = (subject: string, body: string) =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+export const IS_PHONE = /Android|iPhone|iPad/i.test(navigator.userAgent)
+
+// Sin número por ahora. Al escribirlo aquí (51 y los 9 dígitos) WhatsApp vuelve a todos los botones y al chat;
+// mientras tanto esos botones abren un correo con el mismo mensaje. No poner un número de relleno: es de alguien
+export const WHATSAPP_NUMBER: string = ''
+export const contactLink = (message: string) =>
+  WHATSAPP_NUMBER
+    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+    : (IS_PHONE ? emailLink : gmailLink)('Consulta desde willayedu.com', message)
+export const DEMO_URL = contactLink('Hola, quiero solicitar una demostración de Willay')
 
 export const INSTAGRAM_URL = 'https://instagram.com/willayedu'
 export const TIKTOK_URL = 'https://tiktok.com/@willayedu'

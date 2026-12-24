@@ -74,7 +74,7 @@ const faqs = [
   {
     question: '¿Puedo solicitar una demostración?',
     answer:
-      'Claro, escríbenos por WhatsApp o correo y coordinamos una demostración sin costo, adaptada a la realidad de tu institución',
+      'Claro, escríbenos por correo y coordinamos una demostración sin costo, adaptada a la realidad de tu institución',
   },
   {
     question: '¿Cómo creo mi cuenta en Willay Academy?',
