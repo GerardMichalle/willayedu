@@ -21,8 +21,8 @@ const FUNCIONES: Funcion[] = [
     titulo: 'Escribe',
     detalle: 'Trabajos en APA 7, tesis e informes',
     tomas: GRABACIONES.escribe,
-    fija: 5,
-    alt: 'Se elige la plantilla APA 7, se escribe la portada y el texto, y una guía revisa los márgenes, la letra y las citas',
+    fija: 6,
+    alt: 'Desde el panel se elige la plantilla APA 7, se escribe la portada y el texto, y una guía revisa los márgenes, la letra y las citas',
   },
   {
     id: 'cita',
@@ -37,7 +37,7 @@ const FUNCIONES: Funcion[] = [
     titulo: 'Corrige',
     detalle: 'Haz clic sobre tu PDF y escribe',
     tomas: GRABACIONES.corrige,
-    fija: 3,
+    fija: 4,
     alt: 'Se corrige el título de una constancia escribiendo directamente sobre el PDF',
   },
   {
@@ -59,9 +59,9 @@ const FUNCIONES: Funcion[] = [
   {
     id: 'max',
     titulo: 'Max AI',
-    detalle: 'Edita tus documentos por ti',
+    detalle: 'Entra y edita por ti',
     nota: 'Muy pronto',
-    alt: 'Max AI, muy pronto: se le pide cambiar la fecha de un contrato y él mismo la corrige y la resalta en el documento',
+    alt: 'Max AI, muy pronto: se le pide cambiar el plazo de un contrato, entra con su propio cursor, escribe la fecha nueva y la resalta',
   },
 ]
 
@@ -178,7 +178,7 @@ export default function EditorDemo() {
     <div ref={caja}>
       <FilaPalabras
         {...palabras}
-        className="justify-between text-sm sm:justify-center sm:gap-8 sm:text-base lg:gap-12 lg:font-display lg:text-[1.4rem]"
+        className="justify-between text-[13px] tracking-tight min-[380px]:text-sm min-[380px]:tracking-normal sm:justify-center sm:gap-8 sm:text-base lg:gap-12 lg:font-display lg:text-[1.4rem]"
       />
       <Detalle palabra={funcion} className="mb-6 mt-3 lg:mb-7 lg:mt-2 lg:text-base" />
 
@@ -198,12 +198,12 @@ export default function EditorDemo() {
                   {tomas ? (
                     <Grabacion tomas={tomas} paso={reducido ? (fija ?? 0) : e.paso} vertical={vertical} quieta={reducido} />
                   ) : (
-                    <EscenaMax vertical={vertical} corre={corre && esta} />
+                    <EscenaMax corre={corre && esta} quieta={reducido} />
                   )}
                 </div>
               )
             })}
-          {!cerca && <img src={captura('escribe-elige')} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-left" />}
+          {!cerca && <img src={captura('panel')} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
         </div>
       </div>
 

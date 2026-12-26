@@ -1,6 +1,6 @@
 import { type MouseEvent, useEffect, useState } from 'react'
 import { LogIn, Menu, X } from 'lucide-react'
-import Logo from '../components/Logo'
+import LogoVivo from '../components/LogoVivo'
 import Button from '../components/Button'
 import Container from '../components/Container'
 import { LOGIN_URL, MENU_LINKS, DEMO_URL } from '../lib/constants'
@@ -73,7 +73,7 @@ export default function Navbar() {
     >
       <Container className="flex h-20 items-center gap-8 py-4 lg:h-24">
         <a href="#inicio" onClick={(event) => scrollToSection(event, '#inicio')} className="flex shrink-0 items-center" aria-label="Willay Edu, ir al inicio">
-          <Logo className="h-9 w-9 lg:h-10 lg:w-10" withWordmark />
+          <LogoVivo giraSolo={!scrolled} />
         </a>
 
         <nav className="hidden items-center gap-9 xl:ml-6 xl:flex" aria-label="Navegación principal">

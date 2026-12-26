@@ -14,12 +14,10 @@ interface Props {
 const INICIO: Punto = [78, 88]
 const lugar = ([x, y]: Punto) => `translate(${x}cqw, ${y * 0.625}cqw)`
 
-function encuadre({ camara = [1, 50, 50], movil = [2, 50, 50] }: Toma, vertical: boolean) {
-  const alto = vertical ? 125 : 62.5
-  const [veces, x, y] = vertical ? movil : camara
+function encuadre({ movil: [veces, x, y] = [2, 50, 50] }: Toma) {
   // Sin pasarse de los bordes de la captura
   const mover = (centro: number, sitio: number, largo: number) => Math.min(0, Math.max(sitio - largo * veces, sitio / 2 - (centro / 100) * largo * veces))
-  return `translate(${mover(x, 100, 100)}cqw, ${mover(y, alto, 62.5)}cqw) scale(${veces})`
+  return `translate(${mover(x, 100, 100)}cqw, ${mover(y, 125, 62.5)}cqw) scale(${veces})`
 }
 
 /** La captura se descubre renglón por renglón; lo que está más arriba ya se ve entero */
@@ -85,7 +83,7 @@ export default function Grabacion({ tomas, paso, vertical = false, quieta = fals
 
   return (
     <div className="grabacion absolute inset-0 overflow-hidden bg-[#eceef1]">
-      <div ref={hoja} className="grabacion-hoja absolute left-0 top-0 w-full" style={{ transform: encuadre(toma, vertical) }}>
+      <div ref={hoja} className="grabacion-hoja absolute left-0 top-0 w-full" style={{ transform: vertical ? encuadre(toma) : undefined }}>
         {tomas.map((t, i) => {
           // Quedan puestas la de ahora y la anterior, que asoma mientras esta entra
           const visible = quieta ? i === paso : i === paso || i === paso - 1

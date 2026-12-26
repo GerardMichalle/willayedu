@@ -11,10 +11,11 @@ const scrollToPlatform = (event: MouseEvent<HTMLAnchorElement>) => {
   window.history.replaceState(null, '', window.location.pathname + window.location.search)
 }
 
-// Sube por debajo del menú, que arriba del todo es transparente: así el fondo no se corta en una línea
+// Sube por debajo del menú, que arriba del todo es transparente: así el fondo no se corta en una línea.
+// En pantallas grandes llena, junto con la franja, la primera pantalla: lo que sigue recién se ve al bajar
 export default function Hero() {
   return (
-    <section id="inicio" className="hero-fondo relative -mt-20 overflow-hidden pt-26 pb-16 sm:pt-36 lg:-mt-24 lg:pt-40 lg:pb-16">
+    <section id="inicio" className="hero-fondo relative -mt-20 overflow-hidden pt-26 pb-16 sm:pt-36 lg:-mt-24 lg:flex lg:min-h-[min(100svh-8.5rem,58rem)] lg:items-center lg:pt-40 lg:pb-16">
       <Container className="relative grid items-center gap-16 max-sm:gap-6 lg:grid-cols-2 lg:gap-12">
         <div>
           <Reveal>
