@@ -42,21 +42,6 @@ const faqs = [
       'Hoy Willay registra la asistencia de los estudiantes, y la del personal y de empresas pequeñas está en desarrollo: escríbenos y te avisamos cuando esté lista',
   },
   {
-    question: '¿Funciona desde celulares?',
-    answer:
-      'Sí, puedes usar Willay desde el navegador de cualquier dispositivo (computadora, tablet o celular) sin instalar nada, y además hay una app para Android disponible en Google Play y la versión para iPhone llegará próximamente',
-  },
-  {
-    question: '¿Cómo funciona el control de asistencia?',
-    answer:
-      'Cada usuario usa una tarjeta RFID o su código QR: al ingresar, pasa la tarjeta por el lector o el personal escanea el QR con el celular, y Willay registra la hora y marca puntualidad o tardanza según los turnos de la institución',
-  },
-  {
-    question: '¿Los responsables reciben alertas?',
-    answer:
-      'Sí, reciben un aviso en la plataforma y, con la app Android, también en el celular, en cada ingreso y salida, y lo mismo con un comunicado nuevo',
-  },
-  {
     question: '¿Cómo funcionan los documentos?',
     answer:
       'Es un módulo opcional: la persona a cargo sube el documento oficial (escaneado o en PDF) cada periodo y los responsables lo consultan y descargan cuando quieran',
@@ -72,9 +57,9 @@ const faqs = [
       'Solo si usas lectores RFID: los lectores y las tarjetas se coordinan en la implementación, y con un celular y la app Android también puedes escanear el código QR de cada usuario',
   },
   {
-    question: '¿Puedo solicitar una demostración?',
+    question: '¿Willay Editor es gratis?',
     answer:
-      'Claro, escríbenos por correo y coordinamos una demostración sin costo, adaptada a la realidad de tu institución',
+      'Sí, funciona en el navegador sin instalar nada y descargas 5 documentos al mes sin marca de agua. Tus archivos no salen de tu equipo',
   },
   {
     question: '¿Cómo creo mi cuenta en Willay Academy?',

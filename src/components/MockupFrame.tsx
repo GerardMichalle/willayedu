@@ -189,7 +189,7 @@ export default function MockupFrame({
                 loading="lazy"
               />
               {zoomable && (
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-white/95 px-3 py-1.5 text-xs font-medium text-ink shadow-sm backdrop-blur-sm">
+                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-white/95 px-3 py-1.5 text-xs font-medium text-ink shadow-sm transition-opacity duration-300 max-sm:hidden group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:hover)]:opacity-0">
                   <ZoomIn className="h-3.5 w-3.5 text-brand" strokeWidth={2} aria-hidden="true" />
                   Ver en detalle
                 </span>

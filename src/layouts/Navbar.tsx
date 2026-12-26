@@ -3,7 +3,7 @@ import { LogIn, Menu, X } from 'lucide-react'
 import Logo from '../components/Logo'
 import Button from '../components/Button'
 import Container from '../components/Container'
-import { LOGIN_URL, NAV_LINKS, DEMO_URL } from '../lib/constants'
+import { LOGIN_URL, MENU_LINKS, DEMO_URL } from '../lib/constants'
 
 const scrollToSection = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
   event.preventDefault()
@@ -76,8 +76,8 @@ export default function Navbar() {
           <Logo className="h-9 w-9 lg:h-10 lg:w-10" withWordmark />
         </a>
 
-        <nav className="hidden items-center gap-6 xl:ml-2 xl:flex" aria-label="Navegación principal">
-          {NAV_LINKS.map((link) => (
+        <nav className="hidden items-center gap-9 xl:ml-6 xl:flex" aria-label="Navegación principal">
+          {MENU_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -139,7 +139,7 @@ export default function Navbar() {
       >
         <div className="overflow-hidden">
           <Container className="flex flex-col gap-1 pb-6 pt-3">
-            {NAV_LINKS.map((link) => (
+            {MENU_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}

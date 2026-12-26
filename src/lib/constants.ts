@@ -24,11 +24,20 @@ export const DEMO_URL = contactLink('Hola, quiero solicitar una demostración de
 
 export const INSTAGRAM_URL = 'https://instagram.com/willayedu'
 export const TIKTOK_URL = 'https://tiktok.com/@willayedu'
+export const YOUTUBE_URL = 'https://www.youtube.com/@willayacademy'
 
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.willay.app'
 
-// Willay Editor. En desarrollo apunta al que corre en esta PC; el subdominio todavía no está publicado.
+// Willay Editor. En desarrollo apunta al que corre en esta PC
 export const EDITOR_URL = import.meta.env.DEV ? 'http://127.0.0.1:5300/' : 'https://editor.willayedu.com'
+
+/** Menú de arriba: pocos y cortos. La lista completa está en el pie de página */
+export const MENU_LINKS = [
+  { label: 'Sistema', href: '#caracteristicas' },
+  { label: 'Editor', href: '#editor' },
+  { label: 'Academia', href: '#academy' },
+  { label: 'Preguntas', href: '#faq' },
+] as const
 
 export const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },

@@ -2,13 +2,13 @@ import Navbar from './layouts/Navbar'
 import Footer from './layouts/Footer'
 import Hero from './sections/Hero'
 import TrustBar from './sections/TrustBar'
+import Significado from './sections/Significado'
 import EditorPDF from './sections/EditorPDF'
 import ProblemSolution from './sections/ProblemSolution'
 import Features from './sections/Features'
 import InteractiveShowcase from './sections/InteractiveShowcase'
 import HowItWorks from './sections/HowItWorks'
 import Academy from './sections/Academy'
-import Security from './sections/Security'
 import MobileApp from './sections/MobileApp'
 import FAQ from './sections/FAQ'
 import Terms from './pages/Terms'
@@ -37,13 +37,13 @@ export default function App() {
       <main>
         <Hero />
         <TrustBar />
+        <Significado />
         <EditorPDF />
         <ProblemSolution />
         <Features />
         <InteractiveShowcase />
         <HowItWorks />
         <Academy />
-        <Security />
         <MobileApp />
         <FAQ />
       </main>

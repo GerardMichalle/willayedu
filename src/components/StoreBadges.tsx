@@ -4,13 +4,15 @@ interface StoreBadgesProps {
   /** Alto de los dos botones como clase de Tailwind; por defecto 40px */
   heightClass?: string
   className?: string
+  /** Solo el botón de Google Play, sin la App Store ni los textos de abajo */
+  soloPlay?: boolean
 }
 
 // El PNG oficial de Google Play (646x250) trae 41px de margen transparente por cada lado.
 // Se recorta para que el botón mida lo mismo que el de App Store, que no trae margen.
 const PLAY_BADGE = { width: 646, left: 41, top: 41, visibleWidth: 564, visibleHeight: 168 }
 
-export default function StoreBadges({ heightClass = 'h-10', className = '' }: StoreBadgesProps) {
+export default function StoreBadges({ heightClass = 'h-10', className = '', soloPlay = false }: StoreBadgesProps) {
   const { width, left, top, visibleWidth, visibleHeight } = PLAY_BADGE
 
   return (
@@ -36,19 +38,21 @@ export default function StoreBadges({ heightClass = 'h-10', className = '' }: St
             }}
           />
         </a>
-        <span className="text-xs text-ink-soft">Disponible</span>
+        {!soloPlay && <span className="text-xs text-ink-soft">Disponible</span>}
       </div>
 
-      <div className="flex flex-col items-start gap-1.5">
-        <img
-          src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-          alt="App Store, próximamente"
-          draggable={false}
-          loading="lazy"
-          className={`block w-auto opacity-50 ${heightClass}`}
-        />
-        <span className="text-xs text-ink-faint">Próximamente</span>
-      </div>
+      {!soloPlay && (
+        <div className="flex flex-col items-start gap-1.5">
+          <img
+            src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+            alt="App Store, próximamente"
+            draggable={false}
+            loading="lazy"
+            className={`block w-auto opacity-50 ${heightClass}`}
+          />
+          <span className="text-xs text-ink-faint">Próximamente</span>
+        </div>
+      )}
     </div>
   )
 }

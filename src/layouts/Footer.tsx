@@ -4,7 +4,7 @@ import Logo from '../components/Logo'
 import Container from '../components/Container'
 import Reveal from '../components/Reveal'
 import StoreBadges from '../components/StoreBadges'
-import { EMAIL, EMAIL_URL, INSTAGRAM_URL, NAV_LINKS, TIKTOK_URL } from '../lib/constants'
+import { EMAIL, EMAIL_URL, INSTAGRAM_URL, NAV_LINKS, TIKTOK_URL, YOUTUBE_URL } from '../lib/constants'
 
 const TikTokIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -26,10 +26,17 @@ const InstagramIcon = ({ className }: { className?: string }) => (
   </svg>
 )
 
+const YouTubeIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className={className} aria-hidden="true">
+    <rect x="2.2" y="4.8" width="19.6" height="14.4" rx="4.4" />
+    <path d="M10 8.9v6.2l5.3-3.1z" fill="currentColor" strokeWidth={1} strokeLinejoin="round" />
+  </svg>
+)
+
 export default function Footer() {
   return (
     <footer className="border-t border-line bg-white">
-      <Container className="py-14">
+      <Container className="py-14 max-sm:pb-36">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
           <Reveal className="flex flex-col gap-4">
             <Logo className="h-8 w-8" withWordmark />
@@ -55,6 +62,15 @@ export default function Footer() {
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-soft transition-colors hover:border-brand-dark/30 hover:text-brand"
               >
                 <TikTokIcon className="h-4 w-4" />
+              </a>
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Willay Academy en YouTube"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-soft transition-colors hover:border-brand-dark/30 hover:text-brand"
+              >
+                <YouTubeIcon className="h-4 w-4" />
               </a>
             </div>
 
@@ -94,8 +110,10 @@ export default function Footer() {
         </div>
 
         <Reveal delay={150} className="mt-12 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-ink-faint">
+          <p className="text-xs leading-relaxed text-ink-apagado">
             © {new Date().getFullYear()} Willay. Todos los derechos reservados
+            <br />
+            Cumplimos la Ley N.° 29733 de Protección de Datos Personales del Perú
           </p>
           <div className="flex gap-6">
             <a href="/politica-de-privacidad" className="text-xs text-ink-faint transition-colors hover:text-ink-soft">Política de privacidad</a>

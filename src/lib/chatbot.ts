@@ -1,12 +1,14 @@
 import {
   ACADEMY_COURSE_URL,
   ACADEMY_REGISTER_URL,
+  EDITOR_URL,
   EMAIL,
   EMAIL_URL,
   INSTAGRAM_URL,
   LOGIN_URL,
   PLAY_STORE_URL,
   TIKTOK_URL,
+  YOUTUBE_URL,
   DEMO_URL,
   IS_PHONE,
   WHATSAPP_NUMBER,
@@ -116,6 +118,15 @@ type Pattern = [RegExp, number]
 
 // Orden = prioridad en caso de empate. Los patrones se aplican sobre texto normalizado (sin tildes ni signos).
 const INTENTS: { id: string; patterns: Pattern[] }[] = [
+  { id: 'max', patterns: [[/\b(max (ai|ia)|maxai|maxia|quien es max|que es max|max)\b/, 4]] },
+  {
+    id: 'editor',
+    patterns: [
+      [/\b(willay editor|editor|pdf|pdfs|marca de agua)\b/, 3.5],
+      [/\b(apa|ieee|vancouver|tesis|ensayo|monografia|referencias|bibliografia)\b/, 3.5],
+      [/\b(firmar|comprimir|unir|juntar|editar|corregir|redactar) (un |una |el |la |mi |mis |los |las )?(documentos?|archivos?|constancias?|contratos?|comunicados?)\b/, 3.5],
+    ],
+  },
   {
     id: 'bot',
     patterns: [
@@ -275,6 +286,24 @@ const MENU: QuickReply[] = [
 ]
 
 const TOPICS: Record<string, () => BotStep[]> = {
+  editor: () => [
+    {
+      text: 'Willay Editor funciona en el navegador, sin instalar nada. Escribes trabajos en APA 7 con sus citas, corriges un PDF haciendo clic sobre el texto, lo firmas, comparas dos versiones, y también unes, proteges o comprimes archivos.',
+    },
+    {
+      text: 'Es gratis para empezar: 5 documentos al mes sin marca de agua. Y tus archivos no salen de tu equipo.',
+      links: [{ label: 'Abrir el editor', href: EDITOR_URL, external: true }],
+      quickReplies: [q('max', '¿Qué es Max AI?'), q('faq', 'Otra pregunta', 'Tengo otra pregunta')],
+    },
+  ],
+
+  max: () => [
+    {
+      text: 'Max es el guía de Willay: te acompaña en los cursos de Willay Academy. Y muy pronto, como Max AI, también trabajará contigo en Willay Editor: le pides un cambio con tus palabras y ves cómo lo hace en tu documento.',
+      quickReplies: [q('editor', 'Willay Editor', 'Cuéntame sobre Willay Editor'), q('cursos', 'Willay Academy', 'Cuéntame sobre Willay Academy')],
+    },
+  ],
+
   features: () => [
     {
       text: 'Con gusto 😊 Para no repetirte lo que ya ves en la página, dime qué parte te interesa y te la cuento con un ejemplo del día a día.',
@@ -458,10 +487,11 @@ const TOPICS: Record<string, () => BotStep[]> = {
       ],
     },
     {
-      text: 'Para enterarte de las novedades de Willay Academy, síguenos en Instagram o TikTok 👇',
+      text: 'Para enterarte de las novedades de Willay Academy, síguenos en Instagram, TikTok o YouTube 👇',
       links: [
         { label: 'Instagram', href: INSTAGRAM_URL, external: true },
         { label: 'TikTok', href: TIKTOK_URL, external: true },
+        { label: 'YouTube', href: YOUTUBE_URL, external: true },
       ],
       quickReplies: [q('demo', 'Ver una demostración', 'Quiero ver una demostración'), q('faq', 'Otra pregunta', 'Tengo otra pregunta')],
     },

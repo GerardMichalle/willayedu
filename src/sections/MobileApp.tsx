@@ -8,7 +8,6 @@ import {
   Check,
   CheckCircle2,
   ChevronLeft,
-  ChevronRight,
   Copy,
   Crop,
   Download,
@@ -29,7 +28,6 @@ import {
   RotateCw,
   ScanLine,
   ScanText,
-  ShieldCheck,
   Signal,
   Signature,
   SlidersHorizontal,
@@ -41,50 +39,23 @@ import {
 } from 'lucide-react'
 import Container from '../components/Container'
 import Logo from '../components/Logo'
-import SectionHeading from '../components/SectionHeading'
+import { Detalle, FilaPalabras, ListaPalabras, type Palabra } from '../components/Palabras'
 import Reveal from '../components/Reveal'
 import StoreBadges from '../components/StoreBadges'
+import { useTurnos } from '../lib/turnos'
 import fondoAcademia from '../assets/academy/fondo-academia-movil.webp'
 import cursoExcel from '../assets/academy/curso-excel.svg'
 import cursoPython from '../assets/academy/curso-python.svg'
 
-// Las pantallas del carrusel, en este orden: Mi perfil, escáner de documentos, escáner de QR, comunicados y Willay Academy.
-// `screen` enlaza cada punto con la pantalla del teléfono que lo ilustra
-const points: { icon: typeof Bell; text: string; screen?: number }[] = [
-  { icon: User, text: 'Cada usuario tiene su perfil con su tarjeta digital, su código QR y su asistencia del mes', screen: 0 },
-  { icon: ScanText, text: 'Escanea tu DNI y tus documentos con la cámara, guárdalos en PDF y copia su texto', screen: 1 },
-  { icon: ScanLine, text: 'El personal registra la asistencia escaneando el QR de la credencial, incluso sin conexión a internet', screen: 2 },
-  { icon: Megaphone, text: 'Los comunicados llegan a tu celular en tiempo real con una notificación, de forma rápida y sencilla', screen: 3 },
-  { icon: GraduationCap, text: 'Willay Academy: plataforma de cursos para niños, adolescentes y adultos, con un catálogo que sigue creciendo', screen: 4 },
-  { icon: ShieldCheck, text: 'Sin publicidad y con permisos mínimos: cámara solo para escanear, notificaciones opcionales' },
+// Lo que se ve en el teléfono, en el mismo orden que screenViews: Mi perfil, escáner de documentos, escáner de QR, comunicados
+// y Willay Academy
+const pantallas: (Palabra & { alt: string })[] = [
+  { id: 'perfil', titulo: 'Perfil', detalle: 'Tu tarjeta digital, tu QR y tu asistencia', alt: 'Mi perfil de usuario' },
+  { id: 'escaner', titulo: 'Escáner', detalle: 'Escanea, guarda en PDF y copia el texto', alt: 'Escáner de documentos y DNI' },
+  { id: 'asistencia', titulo: 'Asistencia', detalle: 'Registra con el QR, incluso sin internet', alt: 'Escáner de QR para el personal' },
+  { id: 'comunicados', titulo: 'Comunicados', detalle: 'Llegan al instante, como notificación', alt: 'Comunicados de la institución' },
+  { id: 'cursos', titulo: 'Cursos', detalle: 'Willay Academy, para todas las edades', alt: 'Willay Academy' },
 ]
-
-const screens = [
-  { label: 'Mi perfil de usuario' },
-  { label: 'Escáner de documentos y DNI' },
-  { label: 'Escáner de QR para el personal' },
-  { label: 'Comunicados de la institución' },
-  { label: 'Willay Academy' },
-]
-
-// Los avisos cuelgan fuera del teléfono, así que solo se muestran donde hay lugar a los lados (desde `md`).
-// En celular se ocultan: se cortaban en el borde de la pantalla y tapaban el contenido del teléfono.
-// Van por pantalla del carrusel (la clave es su número). Las más cortas van a la derecha (lugares 2 y 4): ahí una larga
-// entra más en el teléfono y tapa lo importante de la pantalla
-const badgePlaces = [
-  'hidden md:block md:left-[-58%] md:top-[16%]',
-  'hidden md:block md:right-[-58%] md:top-[34%]',
-  'hidden md:block md:left-[-58%] md:bottom-[24%]',
-  'hidden md:block md:right-[-58%] md:bottom-[12%]',
-]
-const badgeDelays = ['0s', '1.2s', '2.4s', '0.6s']
-const floatingBadges: Record<number, string[]> = {
-  0: ['Tarjeta digital con QR', 'El QR se renueva solo', 'Asistencia del mes de un vistazo', 'Méritos y conducta'],
-  1: ['DNI por ambos lados en una hoja', 'PDF, JPG o PNG', 'Copia el texto del documento', 'Escáner rápido'],
-  2: ['Un QR tras otro, sin cerrar', 'Pitido y vibración', 'Guarda lecturas sin internet', 'Credencial o tarjeta digital'],
-  3: ['Los no leídos se marcan', 'Llega como notificación', 'Para toda la institución o un aula', 'Pueden llevar imagen'],
-  4: ['A tu ritmo', 'Tu avance se guarda en tu cuenta', 'Ejercicios que se corrigen solos', 'Excel y Python'],
-}
 
 // Pantallas que en la app ocupan todo (sin la cabecera ni la barra de pestañas): los escáneres y la Academia, que tiene su
 // propia barra
@@ -94,7 +65,7 @@ const fullScreens = [1, 2, 4]
 const screenMs = (screen: number) =>
   screen === 1 ? DOC_CICLO_MS : screen === 2 ? 7000 : screen === 3 ? COM_MS : screen === 4 ? ACAD_MS : 4500
 
-// Pestañas de la barra inferior del teléfono; `screens` dice con qué pantallas del carrusel queda activa
+// Pestañas de la barra inferior del teléfono; `screens` dice con qué pantallas queda activa
 const tabs = [
   { icon: Megaphone, label: 'Comunicados', screens: [3] },
   { icon: ScanLine, label: 'Escanear', screens: [1, 2] },
@@ -1469,49 +1440,18 @@ function AcademyScreen() {
 
 const screenViews: ComponentType<ScreenProps>[] = [PerfilScreen, DocScreen, ScannerScreen, ComunicadosScreen, AcademyScreen]
 
-function PhoneCarousel({ index, setIndex }: { index: number; setIndex: (next: number) => void }) {
-  const [isPaused, setIsPaused] = useState(false)
-  const [isInView, setIsInView] = useState(false)
+function Telefono({ index, onDesliza }: { index: number; onDesliza: (hacia: 1 | -1) => void }) {
   // La pantalla pide la barra de estado negra (la cámara del escáner de documentos)
   const [oscuro, setOscuro] = useState(false)
-  const containerRef = useRef<HTMLDivElement>(null)
   const touchStartX = useRef<number | null>(null)
 
-  useEffect(() => {
-    const node = containerRef.current
-    if (!node) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsInView(entry.isIntersecting),
-      { threshold: 0.4 },
-    )
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    if (isPaused || !isInView) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const id = setTimeout(() => {
-      setIndex((index + 1) % screens.length)
-    }, screenMs(index))
-    return () => clearTimeout(id)
-  }, [isPaused, isInView, index, setIndex])
-
-  const goTo = (next: number) => setIndex((next + screens.length) % screens.length)
   const Screen = screenViews[index]
   const full = fullScreens.includes(index)
   const negro = full && oscuro
 
   return (
     <div
-      ref={containerRef}
-      className="relative isolate"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={() => setIsPaused(false)}
+      className="relative isolate mx-auto w-[17.5rem] max-w-full"
       onTouchStart={(event) => {
         touchStartX.current = event.touches[0].clientX
       }}
@@ -1520,172 +1460,128 @@ function PhoneCarousel({ index, setIndex }: { index: number; setIndex: (next: nu
         touchStartX.current = null
         if (start === null) return
         const dx = event.changedTouches[0].clientX - start
-        if (Math.abs(dx) > 40) goTo(index + (dx < 0 ? 1 : -1))
+        if (Math.abs(dx) > 40) onDesliza(dx < 0 ? 1 : -1)
       }}
     >
-      <div className="relative mx-auto w-[17.5rem] max-w-full">
-        {/* Sombra neutra y suave detrás del teléfono */}
+      {/* Sombra neutra y suave detrás del teléfono */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 rounded-[2.9rem] shadow-[0_45px_80px_-35px_rgba(31,27,24,0.40),0_20px_40px_-25px_rgba(31,27,24,0.20)]"
+      />
+      {/* Botones laterales del teléfono (volumen a la izquierda, encendido a la derecha) */}
+      <span aria-hidden="true" className="absolute -left-[3px] top-28 h-8 w-[3px] rounded-l-full bg-ink" />
+      <span aria-hidden="true" className="absolute -left-[3px] top-40 h-12 w-[3px] rounded-l-full bg-ink" />
+      <span aria-hidden="true" className="absolute -right-[3px] top-36 h-16 w-[3px] rounded-r-full bg-ink" />
+
+      <div
+        role="img"
+        aria-label={`Ejemplo de la app de Willay en un celular: ${pantallas[index].alt}`}
+        className={`relative flex aspect-[9/19] flex-col overflow-hidden rounded-[2.9rem] border-[9px] border-ink transition-colors duration-300 ${negro ? 'bg-black' : 'bg-warm'}`}
+      >
+        {/* Isla de la cámara y barra de estado: todo se vuelve blanco sobre negro mientras se ve la cámara del escáner de
+            documentos */}
+        <div aria-hidden="true" className="absolute left-1/2 top-2 z-10 h-[1.35rem] w-[5.2rem] -translate-x-1/2 rounded-full bg-ink" />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 rounded-[2.9rem] shadow-[0_45px_80px_-35px_rgba(31,27,24,0.40),0_20px_40px_-25px_rgba(31,27,24,0.20)]"
-        />
-        {/* Botones laterales del teléfono (volumen a la izquierda, encendido a la derecha) */}
-        <span aria-hidden="true" className="absolute -left-[3px] top-28 h-8 w-[3px] rounded-l-full bg-ink" />
-        <span aria-hidden="true" className="absolute -left-[3px] top-40 h-12 w-[3px] rounded-l-full bg-ink" />
-        <span aria-hidden="true" className="absolute -right-[3px] top-36 h-16 w-[3px] rounded-r-full bg-ink" />
-
-        <div
-          role="img"
-          aria-label={`Ejemplo de la app de Willay en un celular: ${screens[index].label}`}
-          className={`relative flex aspect-[9/19] flex-col overflow-hidden rounded-[2.9rem] border-[9px] border-ink transition-colors duration-300 ${negro ? 'bg-black' : 'bg-warm'}`}
+          className={`flex items-center justify-between px-6 pt-3 text-[11px] font-semibold transition-colors duration-300 ${negro ? 'text-white' : 'text-ink'}`}
         >
-          {/* Isla de la cámara y barra de estado: todo se vuelve blanco sobre negro mientras se ve la cámara del escáner de
-              documentos */}
-          <div aria-hidden="true" className="absolute left-1/2 top-2 z-10 h-[1.35rem] w-[5.2rem] -translate-x-1/2 rounded-full bg-ink" />
-          <div
-            aria-hidden="true"
-            className={`flex items-center justify-between px-6 pt-3 text-[11px] font-semibold transition-colors duration-300 ${negro ? 'text-white' : 'text-ink'}`}
-          >
-            <span>07:38</span>
-            <span className="flex items-center gap-1">
-              <Signal className="h-3 w-3" strokeWidth={2.2} />
-              <Wifi className="h-3 w-3" strokeWidth={2.2} />
-              <BatteryFull className="h-3.5 w-3.5" strokeWidth={2} />
-            </span>
-          </div>
-
-          {full ? (
-            // Pantalla completa (los escáneres y la Academia): sin la cabecera ni las pestañas de abajo, como en la app
-            <>
-              <div key={index} className="animate-gallery-fade mt-1.5 min-h-0 flex-1 overflow-hidden">
-                <Screen alOscuro={setOscuro} />
-              </div>
-              <div aria-hidden="true" className={`pb-2 pt-1 transition-colors duration-300 ${negro ? 'bg-black' : 'bg-white'}`}>
-                <div className={`mx-auto h-1 w-24 rounded-full ${negro ? 'bg-white/80' : 'bg-ink/80'}`} />
-              </div>
-            </>
-          ) : (
-            <>
-              <div className="mt-3 flex items-center justify-between px-5">
-                <Logo className="h-6 w-6" withWordmark />
-                <span className="relative">
-                  <Bell className="h-[1.15rem] w-[1.15rem] text-ink-soft" strokeWidth={1.8} aria-hidden="true" />
-                  {/* Comunicado nuevo sin leer */}
-                  {index === 3 && <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-brand ring-2 ring-warm" />}
-                </span>
-              </div>
-
-              <div key={index} className="animate-gallery-fade mt-4 min-h-0 flex-1 overflow-hidden px-4">
-                <Screen />
-              </div>
-
-              {/* Barra inferior de la app y el indicador de inicio */}
-              <div aria-hidden="true" className="border-t border-line bg-white/80 px-5 pb-2 pt-2">
-                <div className="flex items-center justify-around">
-                  {tabs.map(({ icon: Icon, label, screens: active }) => {
-                    const on = active.includes(index)
-                    return (
-                      <span key={label} className={`flex flex-col items-center gap-0.5 text-[10px] font-medium ${on ? 'text-brand' : 'text-ink-faint'}`}>
-                        <Icon className="h-[1.1rem] w-[1.1rem]" strokeWidth={on ? 2 : 1.6} />
-                        {label}
-                      </span>
-                    )
-                  })}
-                </div>
-                <div className="mx-auto mt-2 h-1 w-24 rounded-full bg-ink/80" />
-              </div>
-            </>
-          )}
+          <span>07:38</span>
+          <span className="flex items-center gap-1">
+            <Signal className="h-3 w-3" strokeWidth={2.2} />
+            <Wifi className="h-3 w-3" strokeWidth={2.2} />
+            <BatteryFull className="h-3.5 w-3.5" strokeWidth={2} />
+          </span>
         </div>
 
-        {(floatingBadges[index] ?? []).map((text, i) => (
-          <div
-            key={`${index}-${text}`}
-            aria-hidden="true"
-            className={`animate-float absolute z-40 whitespace-nowrap rounded-xl border border-line bg-white px-3 py-2 text-[11px] font-medium text-ink shadow-lg shadow-ink/5 lg:px-4 lg:py-2.5 lg:text-xs ${badgePlaces[i]}`}
-            style={{ animationDelay: badgeDelays[i] }}
-          >
-            {text}
-          </div>
-        ))}
-      </div>
+        {full ? (
+          // Pantalla completa (los escáneres y la Academia): sin la cabecera ni las pestañas de abajo, como en la app
+          <>
+            <div key={index} className="animate-gallery-fade mt-1.5 min-h-0 flex-1 overflow-hidden">
+              <Screen alOscuro={setOscuro} />
+            </div>
+            <div aria-hidden="true" className={`pb-2 pt-1 transition-colors duration-300 ${negro ? 'bg-black' : 'bg-white'}`}>
+              <div className={`mx-auto h-1 w-24 rounded-full ${negro ? 'bg-white/80' : 'bg-ink/80'}`} />
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="mt-3 flex items-center justify-between px-5">
+              <Logo className="h-6 w-6" withWordmark />
+              <span className="relative">
+                <Bell className="h-[1.15rem] w-[1.15rem] text-ink-soft" strokeWidth={1.8} aria-hidden="true" />
+                {/* Comunicado nuevo sin leer */}
+                {index === 3 && <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-brand ring-2 ring-warm" />}
+              </span>
+            </div>
 
-      <div className="relative z-10 mt-8 flex items-center justify-center gap-4">
-        <button
-          type="button"
-          onClick={() => goTo(index - 1)}
-          aria-label="Pantalla anterior"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink shadow-sm transition-colors hover:bg-brand-soft"
-        >
-          <ChevronLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-        </button>
+            <div key={index} className="animate-gallery-fade mt-4 min-h-0 flex-1 overflow-hidden px-4">
+              <Screen />
+            </div>
 
-        <div className="flex items-center gap-2">
-          {screens.map((screen, i) => (
-            <button
-              key={screen.label}
-              type="button"
-              onClick={() => goTo(i)}
-              aria-label={`Ir a ${screen.label}`}
-              aria-current={i === index}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                i === index ? 'w-6 bg-brand' : 'w-2 bg-ink-faint/40 hover:bg-ink-faint/70'
-              }`}
-            />
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => goTo(index + 1)}
-          aria-label="Pantalla siguiente"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink shadow-sm transition-colors hover:bg-brand-soft"
-        >
-          <ChevronRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-        </button>
+            {/* Barra inferior de la app y el indicador de inicio */}
+            <div aria-hidden="true" className="border-t border-line bg-white/80 px-5 pb-2 pt-2">
+              <div className="flex items-center justify-around">
+                {tabs.map(({ icon: Icon, label, screens: active }) => {
+                  const on = active.includes(index)
+                  return (
+                    <span key={label} className={`flex flex-col items-center gap-0.5 text-[10px] font-medium ${on ? 'text-brand' : 'text-ink-faint'}`}>
+                      <Icon className="h-[1.1rem] w-[1.1rem]" strokeWidth={on ? 2 : 1.6} />
+                      {label}
+                    </span>
+                  )
+                })}
+              </div>
+              <div className="mx-auto mt-2 h-1 w-24 rounded-full bg-ink/80" />
+            </div>
+          </>
+        )}
       </div>
     </div>
   )
 }
 
 export default function MobileApp() {
-  const [index, setIndex] = useState(0)
+  const { caja, n, ir, avance, pasar, pausa } = useTurnos<HTMLDivElement>(pantallas.length, screenMs)
+  const palabras = {
+    palabras: pantallas,
+    elegida: n,
+    onElegir: ir,
+    avance,
+    onTermina: pasar,
+    etiqueta: 'Qué puedes hacer con la app de Willay',
+  }
+  const descarga = (
+    <>
+      <StoreBadges soloPlay heightClass="h-11" />
+      <p className="mt-3 text-sm text-ink-apagado">Sin publicidad, pronto también en iPhone</p>
+    </>
+  )
 
   return (
-    <section id="app" className="overflow-x-clip bg-brand-soft/40 py-24">
-      <Container className="grid items-center gap-16 lg:grid-cols-2 lg:gap-12">
-        <Reveal>
-          <SectionHeading
-            align="left"
-            eyebrow="App para Android"
-            title="Willay también en tu celular"
-            subtitle="Los responsables se enteran al momento y el personal puede registrar asistencia desde su teléfono"
-          />
+    <section id="app" className="overflow-x-clip bg-gradient-to-b from-transparent via-brand-soft/80 to-transparent py-24">
+      <Container>
+        <div ref={caja} {...pausa} className="grid items-center lg:grid-cols-[1fr_17.5rem_1fr] lg:gap-16 xl:gap-20">
+          <Reveal className="text-center lg:text-left">
+            <h2 className="text-balance text-3xl font-medium leading-tight text-ink sm:text-4xl sm:leading-tight">Willay también en tu celular</h2>
+            <p className="mx-auto mt-5 max-w-md text-balance text-lg leading-relaxed text-ink-soft lg:mx-0">
+              Los responsables se enteran al momento y el personal registra la asistencia desde su teléfono
+            </p>
+            <div className="mt-9 max-lg:hidden">{descarga}</div>
+          </Reveal>
 
-          <ul className="mt-8 flex flex-col gap-5">
-            {points.map(({ icon: Icon, text, screen }, pointIndex) => {
-              const active = screen === index
-              return (
-                <Reveal as="li" key={text} delay={pointIndex * 90} className="flex items-start gap-3">
-                  <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border shadow-sm transition-colors duration-300 ${
-                      active ? 'border-brand bg-brand text-white' : 'border-line bg-white text-brand'
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-                  </span>
-                  <span className={`pt-1.5 transition-colors duration-300 ${active ? 'text-ink' : 'text-ink-soft'}`}>{text}</span>
-                </Reveal>
-              )
-            })}
-          </ul>
+          <Reveal delay={100}>
+            <div className="mt-8 lg:hidden">
+              <FilaPalabras {...palabras} className="justify-between text-sm sm:justify-center sm:gap-8 sm:text-base" />
+              <Detalle palabra={pantallas[n]} className="mb-7 mt-3" />
+            </div>
+            <Telefono index={n} onDesliza={(hacia) => ir(n + hacia)} />
+          </Reveal>
 
-          <StoreBadges heightClass="h-[27px]" className="mt-9" />
-        </Reveal>
-
-        <Reveal delay={120} className="lg:order-first">
-          <PhoneCarousel index={index} setIndex={setIndex} />
-        </Reveal>
+          <Reveal delay={200}>
+            <ListaPalabras {...palabras} className="max-lg:hidden" />
+            <div className="mt-10 flex flex-col items-center text-center lg:hidden">{descarga}</div>
+          </Reveal>
+        </div>
       </Container>
     </section>
   )

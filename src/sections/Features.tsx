@@ -1,45 +1,45 @@
-import { Bell, FileSpreadsheet, LayoutGrid, Megaphone, ScanLine, ShieldCheck } from 'lucide-react'
 import Container from '../components/Container'
+import Glifo, { type NombreGlifo } from '../components/Glifo'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import { contactLink } from '../lib/constants'
 
-const features = [
+const features: { glifo: NombreGlifo; title: string; description: string }[] = [
   {
-    icon: ScanLine,
-    title: 'Asistencia con tarjeta RFID o código QR',
+    glifo: 'asistencia',
+    title: 'Asistencia con tarjeta o código QR',
     description:
-      'Cada usuario marca su entrada con tarjeta RFID o código QR. Willay registra la hora y marca puntualidad o tardanza',
+      'Cada usuario marca su entrada y Willay registra la hora y la puntualidad',
   },
   {
-    icon: Bell,
+    glifo: 'avisos',
     title: 'Avisos en tiempo real',
     description:
-      'Los responsables reciben un aviso en cada ingreso y salida, en la plataforma y en el celular',
+      'Los responsables se enteran de cada ingreso y salida',
   },
   {
-    icon: LayoutGrid,
+    glifo: 'modulos',
     title: 'Módulos según tu institución',
     description:
-      'Documentos, conducta y convivencia son opcionales: activamos solo lo que tu institución necesita',
+      'Activamos solo lo que necesitas: documentos, conducta o convivencia',
   },
   {
-    icon: Megaphone,
+    glifo: 'comunicados',
     title: 'Comunicados con seguimiento',
     description:
-      'Envía un comunicado a toda la institución o a un grupo, y mira quién ya lo leyó y quién no',
+      'Envía a todos o a un grupo, y mira quién ya lo leyó',
   },
   {
-    icon: FileSpreadsheet,
+    glifo: 'reportes',
     title: 'Reportes y exportación a Excel',
     description:
-      'Exporta la asistencia y el padrón en Excel en segundos, listos para dirección',
+      'La asistencia y el padrón en segundos, listos para dirección',
   },
   {
-    icon: ShieldCheck,
+    glifo: 'accesos',
     title: 'Control de accesos',
     description:
-      'Cada perfil ve solo lo que le corresponde, y el administrador revisa quién hizo cada cambio',
+      'Cada perfil ve solo lo que le corresponde',
   },
 ]
 
@@ -51,20 +51,23 @@ export default function Features() {
           <SectionHeading title="Todo lo que necesitas para gestionar tu institución" />
         </Reveal>
 
-        <div className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map(({ icon: Icon, title, description }, index) => (
+        <div className="mt-14 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-y-16">
+          {features.map(({ glifo, title, description }, index) => (
             <Reveal key={title} delay={(index % 3) * 80}>
-              <div className="flex h-full flex-col gap-3 border-t-2 border-line pt-6">
-                <Icon className="h-5 w-5 text-brand" strokeWidth={1.8} aria-hidden="true" />
-                <h3 className="text-base font-semibold text-ink">{title}</h3>
-                <p className="text-sm leading-relaxed text-ink-soft">{description}</p>
+              <div className="group flex flex-col items-center text-center">
+                <Glifo
+                  nombre={glifo}
+                  className="h-9 w-9 text-ink transition-[transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:text-brand"
+                />
+                <h3 className="mt-5 text-balance text-lg font-medium text-ink">{title}</h3>
+                <p className="mt-2 max-w-72 text-balance text-[15px] leading-relaxed text-ink-soft">{description}</p>
               </div>
             </Reveal>
           ))}
         </div>
 
         <Reveal delay={160}>
-          <p className="mt-14 text-center text-sm text-ink-faint">
+          <p className="mt-16 text-center text-sm text-ink-apagado">
             <span className="font-medium text-ink-soft">Próximamente:</span> asistencia del personal y de empresas pequeñas
             <span aria-hidden="true"> · </span>
             <a

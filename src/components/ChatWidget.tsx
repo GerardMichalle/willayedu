@@ -31,7 +31,7 @@ import {
 
 const HINT_KEY = 'willay-chat-hint-seen'
 const HINT_DELAY_MS = 7000
-const HINT_VISIBLE_MS = 12000
+const HINT_VISIBLE_MS = 8000
 // Sin actividad: al minuto el asistente avisa y, si pasa otro minuto, el chat se cierra y se borra
 const IDLE_WARN_MS = 60000
 const IDLE_END_MS = 120000
@@ -191,6 +191,8 @@ export default function ChatWidget() {
   const [compact, setCompact] = useState(false)
   const [hint, setHint] = useState(false)
   const [attention, setAttention] = useState(false)
+  // En el celular espera a que pase la portada, para no tapar sus botones
+  const [asoma, setAsoma] = useState(() => window.innerWidth >= 640)
   const [unread, setUnread] = useState(0)
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [typing, setTyping] = useState(false)
@@ -400,7 +402,8 @@ export default function ChatWidget() {
 
   // Aviso "¿Necesitas ayuda?" una sola vez por sesión, pasados unos segundos
   useEffect(() => {
-    if (open || hintAlreadySeen()) return
+    // En el celular el globo taparía lo que se está leyendo: ahí queda solo el botón
+    if (open || window.innerWidth < 640 || hintAlreadySeen()) return
     const id = window.setTimeout(() => {
       setHint(true)
       setAttention(true)
@@ -408,6 +411,17 @@ export default function ChatWidget() {
     }, HINT_DELAY_MS)
     return () => window.clearTimeout(id)
   }, [open])
+
+  useEffect(() => {
+    const revisar = () => setAsoma(window.innerWidth >= 640 || window.scrollY > window.innerHeight * 0.6)
+    revisar()
+    window.addEventListener('scroll', revisar, { passive: true })
+    window.addEventListener('resize', revisar)
+    return () => {
+      window.removeEventListener('scroll', revisar)
+      window.removeEventListener('resize', revisar)
+    }
+  }, [])
 
   useEffect(() => {
     if (!hint) return
@@ -460,16 +474,19 @@ export default function ChatWidget() {
   if (!open) {
     return (
       // Misma columna y mismo ancho (48px) que el botón "volver arriba", que queda justo encima
-      <div className="fixed bottom-5 right-5 z-45 flex h-12 w-12 items-center justify-center sm:bottom-7 sm:right-7">
+      <div
+        inert={!asoma}
+        className={`fixed bottom-5 right-5 z-45 flex h-12 w-12 items-center justify-center transition-[opacity,transform] duration-500 sm:bottom-7 sm:right-7 ${
+          asoma ? '' : 'translate-y-3 opacity-0'
+        }`}
+      >
         {hint && !compact && (
           <button
             type="button"
             onClick={openChat}
-            className="animate-chat-hint absolute right-full top-1/2 mr-4 w-max max-w-56 -translate-y-1/2 rounded-2xl border border-line bg-white px-5 py-3 text-center text-sm font-medium leading-snug text-ink shadow-[0_14px_34px_-12px_rgba(31,27,24,0.35)]"
+            className="animate-chat-hint absolute right-full top-1/2 mr-4 hidden w-max sm:block -translate-y-1/2 rounded-2xl border border-line bg-white px-5 py-3 text-center text-sm font-medium leading-snug text-ink shadow-[0_14px_34px_-12px_rgba(31,27,24,0.35)]"
           >
             ¿Necesitas ayuda?
-            <br />
-            Estoy aquí para ayudarte
             <span
               aria-hidden="true"
               className="absolute -right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 border-r border-t border-line bg-white"

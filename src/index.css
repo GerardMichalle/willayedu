@@ -12,6 +12,7 @@
   --color-ink: #1f1b18;
   --color-ink-soft: #57504a;
   --color-ink-faint: #b8afa9;
+  --color-ink-apagado: #8a817a;
   --color-line: #e9eaec;
   --color-line-pink: #f0d8d4;
 
@@ -19,16 +20,15 @@
   --font-sans:
     "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --animate-float: float 6s ease-in-out infinite;
   --animate-feature-carousel: feature-carousel 18s ease-in-out infinite alternate;
-  --animate-trust-carousel: trust-carousel 12s ease-in-out infinite alternate;
-  --animate-gallery-fade: gallery-fade 0.5s ease-out;
   --animate-tab-progress: tab-progress 6s linear forwards;
-  --animate-scan: scan 2.6s ease-in-out infinite;
   --animate-zoom-fade-in: zoom-fade-in 0.28s ease-out both;
   --animate-zoom-fade-out: zoom-fade-out 0.22s ease-in both;
   --animate-zoom-pop-in: zoom-pop-in 0.38s cubic-bezier(0.2, 0.9, 0.3, 1) both;
   --animate-zoom-pop-out: zoom-pop-out 0.22s ease-in both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-gallery-fade: gallery-fade 0.5s ease-out;
+  --animate-scan: scan 2.6s ease-in-out infinite;
   --animate-chat-panel: chat-panel 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-chat-msg: chat-msg 0.3s ease-out both;
   --animate-chat-hint: chat-hint 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -93,6 +93,25 @@
     }
   }
 
+  @keyframes scan {
+    0%,
+    100% {
+      top: 10%;
+    }
+    50% {
+      top: 88%;
+    }
+  }
+
+  @keyframes tab-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
   @keyframes zoom-fade-in {
     from {
       opacity: 0;
@@ -133,22 +152,9 @@
     }
   }
 
-  @keyframes scan {
-    0%,
-    100% {
-      top: 10%;
-    }
+  @keyframes float {
     50% {
-      top: 88%;
-    }
-  }
-
-  @keyframes tab-progress {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
+      transform: translateY(-6px);
     }
   }
 
@@ -163,31 +169,12 @@
     }
   }
 
-  @keyframes trust-carousel {
-    from {
-      transform: translateX(1.5rem);
-    }
-    to {
-      transform: translateX(calc(100vw - 100% - 1.5rem));
-    }
-  }
-
   @keyframes feature-carousel {
     from {
       transform: translateX(1rem);
     }
     to {
       transform: translateX(calc(100vw - 100% - 1rem));
-    }
-  }
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
     }
   }
 }
@@ -256,13 +243,57 @@
   .hv-celular { animation: hv-celular 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) backwards; }
   .hv-aviso { animation: hv-aviso 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) backwards; }
 
-  /* Portada, escena del editor: la captura con el cambio ya hecho se va descubriendo sobre la anterior. El título aparece
-     letra por letra y la firma avanza junto con el cursor, que recorre los mismos puntos con los que se dibujó */
-  .hv-escribe { animation: hv-escribe 1.05s steps(8) 0.2s both; }
-  .hv-firma { animation: hv-firma 1.8s linear both; }
-  .hv-traza { animation: hv-traza 1.8s linear both; }
-  .hv-clic { animation: hv-clic 0.45s ease-out both; }
   .hv-llena { transform-origin: 0 50%; animation: hv-llena linear both; }
+
+  /* Los tres pasos: la tarjeta recorre la línea. En la computadora se detiene al centro de cada columna y en el celular reparte el ancho */
+  .paso-via { container-type: inline-size; height: 110px; font-size: 12.5px; }
+  .paso-linea { left: 7em; right: 7em; }
+  .paso-tarjeta { --salto: calc((100cqw - 14em) / 2); --inicio: 0px; transform: translateX(calc(var(--inicio) + var(--salto) * var(--paso))); transition: transform 1.15s cubic-bezier(0.6, 0, 0.15, 1); }
+  .paso-escribe { animation: max-escribe 1s cubic-bezier(0.4, 0, 0.2, 1) 0.8s backwards; }
+  .paso-titular { position: absolute; inset: 0; }
+  @media (min-width: 64rem) {
+    .paso-linea { left: calc((100% - 5rem) / 6); right: calc((100% - 5rem) / 6); }
+    .paso-tarjeta { --salto: calc((100cqw + 2.5rem) / 3); --inicio: calc((100cqw - 5rem) / 6 - 7em); }
+  }
+
+  /* Max de la Academia: parpadea de vez en cuando; al resolver el ejercicio aparece el visto y sonríe con los ojos */
+  .max-parpadea { animation: max-parpadea 5.2s steps(1, end) infinite; }
+  .max-escribe { animation: max-escribe 1.1s steps(12, end) 0.7s backwards; }
+  .max-correcto { animation: max-correcto 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25) 2.1s backwards; }
+  .max-feliz { animation: max-feliz 1.6s steps(1, end) 2.2s; }
+  .max-quieto * { animation-play-state: paused !important; }
+
+  /* Portada: el tono rosado sale de la esquina y se apaga solo, sin desenfoques que cuesten al bajar */
+  .hero-fondo { background: radial-gradient(60rem 46rem at 100% 0%, var(--color-brand-soft-2), transparent 72%); }
+
+  /* Editor: las palabras, la ventana y el botón entran juntos en la pantalla, así que el ancho de la ventana sale del alto libre */
+  @media (min-width: 1024px) {
+    .editor-ventana { max-width: clamp(36rem, (100svh - 24.75rem) * 1.6, 60rem); }
+  }
+
+  /* De dónde sale el nombre: los puntos flotan y, al llegar la sección, cinco vuelan hasta formar el logo */
+  .puntos-capa { transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+  .puntos-capa i { animation: punto-flota 16s ease-in-out infinite alternate; }
+  .puntos-capa i:nth-child(even) { animation-name: punto-flota-2; }
+  .puntos[data-quieto] i { animation-play-state: paused; }
+  .significado-punto { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.5); transition: transform 1.5s cubic-bezier(0.3, 0.9, 0.25, 1), opacity 0.6s ease; }
+  .significado.is-visible .significado-punto { opacity: 1; transform: none; }
+
+  /* Franja que no termina: la lista va cuatro veces y, al correrse una entera, vuelve a empezar en el mismo dibujo */
+  .franja { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .franja-corre { animation: franja 42s linear infinite; will-change: transform; }
+  .franja li { opacity: 0.45; transition: opacity 0.9s ease; }
+  .franja li[data-centro] { opacity: 1; }
+
+  /* Grabaciones del editor (components/Grabacion.tsx): la cámara, el cursor y lo que arrastra se mueven solo con transform */
+  .grabacion { container-type: inline-size; }
+  .grabacion-hoja { aspect-ratio: 16 / 10; transform-origin: 0 0; transition: transform 0.9s cubic-bezier(0.45, 0, 0.15, 1); }
+  .grabacion-viaja { transition: transform 0.75s cubic-bezier(0.45, 0, 0.2, 1); }
+  .grabacion-cursor { position: relative; width: var(--cursor, 2.3cqw); filter: drop-shadow(0 0.15cqw 0.2cqw rgba(31, 27, 24, 0.3)); }
+  .grabacion-clic { position: absolute; left: calc(var(--cursor, 2.3cqw) * -0.95); top: calc(var(--cursor, 2.3cqw) * -0.95); width: calc(var(--cursor, 2.3cqw) * 1.9); aspect-ratio: 1; border-radius: 50%; background: var(--color-brand); animation: hv-clic 0.5s ease-out both; }
+  .hero-cursor { --cursor: 3.7cqw; }
+  .grabacion-funde { animation: grabacion-funde 0.4s ease-out both; }
+  .grabacion-llega { animation: grabacion-funde 0.35s ease-out both; }
 
   /* Pantalla "Mi perfil" del celular: baja sola un poco, como cuando alguien desliza para ver su tarjeta y su asistencia */
   .perfil-baja { animation: perfil-baja 2.6s cubic-bezier(0.45, 0, 0.2, 1) 1s forwards; }
@@ -321,21 +352,17 @@
 
     .hv-sube,
     .hv-celular,
-    .hv-aviso,
-    .hv-escribe,
-    .hv-firma,
-    .hv-traza,
-    .hv-clic {
+    .hv-aviso {
       animation: none !important;
     }
   }
 
   .reveal {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(22px);
     transition:
-      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   /* `none` en vez de translateY(0): al terminar, el elemento deja de crear capa propia */
@@ -400,41 +427,46 @@
   }
 }
 
-@keyframes hv-escribe {
-  from { clip-path: inset(38% 51.4% 56% 48.6%); }
-  to { clip-path: inset(38% 40.8% 56% 48.6%); }
+@keyframes punto-flota {
+  from { transform: translate(-14px, 12px); }
+  to { transform: translate(16px, -20px); }
 }
 
-@keyframes hv-firma {
-  from { clip-path: inset(33% 64% 46.5% 33%); }
-  to { clip-path: inset(33% 34.9% 46.5% 33%); }
+@keyframes punto-flota-2 {
+  from { transform: translate(16px, 14px); }
+  to { transform: translate(-18px, -12px); }
 }
 
-@keyframes hv-traza {
-  0.0% { transform: translate(14.69em, 11.94em); }
-  7.1% { transform: translate(15.53em, 9.92em); }
-  12.8% { transform: translate(16.2em, 9.2em); }
-  16.4% { transform: translate(16.62em, 10.49em); }
-  18.6% { transform: translate(16.87em, 12.28em); }
-  24.3% { transform: translate(17.54em, 11.04em); }
-  30.0% { transform: translate(18.22em, 10.26em); }
-  33.6% { transform: translate(18.64em, 11.32em); }
-  37.1% { transform: translate(19.06em, 12.05em); }
-  42.8% { transform: translate(19.73em, 11.16em); }
-  47.1% { transform: translate(20.23em, 10.71em); }
-  50.7% { transform: translate(20.65em, 11.49em); }
-  55.7% { transform: translate(21.24em, 11.83em); }
-  61.4% { transform: translate(21.91em, 11.04em); }
-  65.7% { transform: translate(22.42em, 10.88em); }
-  70.0% { transform: translate(22.92em, 11.61em); }
-  77.1% { transform: translate(23.76em, 11.61em); }
-  87.1% { transform: translate(24.94em, 11.04em); }
-  100.0% { transform: translate(26.45em, 10.6em); }
+@keyframes franja {
+  to { transform: translateX(-25%); }
+}
+
+@keyframes grabacion-funde {
+  from { opacity: 0; }
 }
 
 @keyframes hv-llena {
   from { transform: scaleX(var(--de)); }
   to { transform: scaleX(var(--a)); }
+}
+
+@keyframes max-parpadea {
+  0% { opacity: 0; }
+  96.5% { opacity: 1; }
+  99.5% { opacity: 0; }
+}
+
+@keyframes max-escribe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes max-correcto {
+  from { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes max-feliz {
+  0%, 100% { opacity: 1; }
 }
 
 @keyframes hv-clic {
