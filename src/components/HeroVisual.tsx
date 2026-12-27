@@ -40,7 +40,7 @@ const ESCENA = 'absolute inset-0 transition-[opacity,visibility] duration-500 ea
 
 export default function HeroVisual() {
   // Con "reducir movimiento" no avanza sola: aparece armada y se cambia con los botones
-  const [reducido] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [reducido] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [paso, setPaso] = useState(reducido ? LLEGA : 0)
   const [cargar, setCargar] = useState(false)
   const [listo, setListo] = useState(false)

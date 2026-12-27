@@ -7,33 +7,18 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#E02D2D" />
+    <!-- Con JavaScript, las secciones aparecen con su animación. Sin él (o para un buscador que no lo ejecuta) se ven de una vez -->
+    <script>document.documentElement.classList.add('js')</script>
 
-    <title>Willay Edu | Control de asistencia y gestión para tu institución</title>
+    <!-- Al armar la web, scripts/prerender.mjs cambia todo lo que está entre estas marcas por el título, la descripción,
+         el canonical y los datos de cada página (src/lib/seo.ts). Lo de aquí solo se ve con "npm run dev" -->
+    <!--cabeza-->
+    <title>Willay Edu | Control de asistencia y editor PDF en línea</title>
     <meta
       name="description"
-      content="Asistencia con tarjeta o código QR, avisos al instante, comunicados y reportes para tu institución, y Willay Editor para escribir, corregir y firmar tus documentos en el navegador."
+      content="Control de asistencia con código QR o tarjeta para tu institución, avisos al instante y reportes en Excel. Y Willay Editor para editar y firmar PDF en línea"
     />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Willay Edu" />
-    <meta property="og:title" content="Willay Edu | Control de asistencia y gestión para tu institución" />
-    <meta
-      property="og:description"
-      content="Todo el control de tu institución en un solo lugar: asistencia, avisos al instante y un editor para tus documentos"
-    />
-    <meta property="og:image" content="https://willayedu.com/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="https://willayedu.com" />
-    <meta property="og:locale" content="es_PE" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Willay Edu | Control de asistencia y gestión para tu institución" />
-    <meta
-      name="twitter:description"
-      content="Todo el control de tu institución en un solo lugar: asistencia, avisos al instante y un editor para tus documentos"
-    />
-    <meta name="twitter:image" content="https://willayedu.com/og-image.jpg" />
+    <!--/cabeza-->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

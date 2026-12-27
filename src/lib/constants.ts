@@ -11,7 +11,7 @@ export const emailLink = (subject: string, body: string) =>
 /** Correo nuevo en Gmail: muchas PC no tienen programa de correo y ahí un enlace mailto no hace nada */
 export const gmailLink = (subject: string, body: string) =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-export const IS_PHONE = /Android|iPhone|iPad/i.test(navigator.userAgent)
+export const IS_PHONE = typeof navigator !== 'undefined' && /Android|iPhone|iPad/i.test(navigator.userAgent)
 
 // Sin número por ahora. Al escribirlo aquí (51 y los 9 dígitos) WhatsApp vuelve a todos los botones y al chat;
 // mientras tanto esos botones abren un correo con el mismo mensaje. No poner un número de relleno: es de alguien

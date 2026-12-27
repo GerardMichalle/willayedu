@@ -14,21 +14,31 @@ import FAQ from './sections/FAQ'
 import Terms from './pages/Terms'
 import Privacy from './pages/Privacy'
 import SurveyDashboard from './pages/SurveyDashboard'
+import PaginaTema from './pages/PaginaTema'
 import ExperienceSurvey from './components/ExperienceSurvey'
 import ScrollToTop from './components/ScrollToTop'
 import ChatWidget from './components/ChatWidget'
+import { PAGINAS_POR_RUTA } from './lib/paginas'
 
-export default function App() {
-  if (window.location.pathname === '/admin/encuesta') {
+// La ruta llega de afuera: en el navegador es la dirección de la página y, al armar la web, la que se está generando
+export default function App({ ruta }: { ruta: string }) {
+  const actual = ruta.replace(/\/+$/, '') || '/'
+
+  if (actual === '/admin/encuesta') {
     return <SurveyDashboard />
   }
 
-  if (window.location.pathname === '/terminos-y-condiciones') {
+  if (actual === '/terminos-y-condiciones') {
     return <Terms />
   }
 
-  if (window.location.pathname === '/politica-de-privacidad') {
+  if (actual === '/politica-de-privacidad') {
     return <Privacy />
+  }
+
+  const pagina = PAGINAS_POR_RUTA[actual]
+  if (pagina) {
+    return <PaginaTema pagina={pagina} />
   }
 
   return (

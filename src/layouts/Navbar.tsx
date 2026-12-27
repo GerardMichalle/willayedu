@@ -5,9 +5,13 @@ import Button from '../components/Button'
 import Container from '../components/Container'
 import { LOGIN_URL, MENU_LINKS, DEMO_URL } from '../lib/constants'
 
+// En el inicio baja suave hasta la sección. En otra página (privacidad, términos, las de un tema) la sección no está:
+// el enlace lleva normalmente al inicio, a esa sección (los href van como "/#seccion")
 const scrollToSection = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+  const destino = document.querySelector(href)
+  if (!destino) return
   event.preventDefault()
-  document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  destino.scrollIntoView({ behavior: 'smooth', block: 'start' })
   window.history.replaceState(null, '', window.location.pathname + window.location.search)
 }
 
@@ -72,7 +76,7 @@ export default function Navbar() {
       }`}
     >
       <Container className="flex h-20 items-center gap-8 py-4 lg:h-24">
-        <a href="#inicio" onClick={(event) => scrollToSection(event, '#inicio')} className="flex shrink-0 items-center" aria-label="Willay Edu, ir al inicio">
+        <a href="/" onClick={(event) => scrollToSection(event, '#inicio')} className="flex shrink-0 items-center" aria-label="Willay Edu, ir al inicio">
           <LogoVivo giraSolo={!scrolled} />
         </a>
 
@@ -80,7 +84,7 @@ export default function Navbar() {
           {MENU_LINKS.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={`/${link.href}`}
               onClick={(event) => scrollToSection(event, link.href)}
               className="whitespace-nowrap text-[15px] font-medium text-ink-soft transition-colors hover:text-ink"
             >
@@ -142,7 +146,7 @@ export default function Navbar() {
             {MENU_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={`/${link.href}`}
                 onClick={(event) => {
                   scrollToSection(event, link.href)
                   setMenuOpen(false)

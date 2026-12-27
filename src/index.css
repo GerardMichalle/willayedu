@@ -281,7 +281,7 @@
   .significado-logo { transform: rotate(-130deg); transition: transform 1.8s cubic-bezier(0.25, 0.8, 0.25, 1); }
   .significado-punto { transform: translate(var(--x), var(--y)) scale(0.6); transition: transform 1.6s cubic-bezier(0.3, 0.8, 0.25, 1); }
   .significado-onda { position: absolute; inset: 0; border: 1.5px solid var(--color-brand); border-radius: 50%; opacity: 0; }
-  .significado-texto { opacity: 0; transform: translateY(18px); transition: opacity 1s ease 0.75s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.75s; }
+  .js .significado-texto { opacity: 0; transform: translateY(18px); transition: opacity 1s ease 0.75s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.75s; }
   .significado-texto + .significado-texto { transition-delay: 1s; }
   .significado[data-llego] :is(.significado-logo, .significado-punto, .significado-texto) { opacity: 1; transform: none; }
   .significado[data-llego] .significado-onda { animation: significado-onda 1.9s cubic-bezier(0.2, 0.6, 0.35, 1) 1.35s; }
@@ -369,7 +369,8 @@
     }
   }
 
-  .reveal {
+  /* Solo con JavaScript (clase js de index.html): sin él, el texto se ve de una vez */
+  .js .reveal {
     opacity: 0;
     transform: translateY(22px);
     transition:
@@ -378,20 +379,20 @@
   }
 
   /* `none` en vez de translateY(0): al terminar, el elemento deja de crear capa propia */
-  .reveal.is-visible {
+  .js .reveal.is-visible {
     opacity: 1;
     transform: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .reveal {
+    .js .reveal {
       opacity: 1;
       transform: none;
       transition: none;
     }
 
-    .significado-texto,
-    .significado-texto + .significado-texto {
+    .js .significado-texto,
+    .js .significado-texto + .significado-texto {
       transition-delay: 0s;
     }
   }

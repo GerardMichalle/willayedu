@@ -20,7 +20,7 @@ export default function Hero() {
         <div>
           <Reveal>
             <h1 className="text-balance text-4xl font-medium leading-[1.08] text-ink sm:text-5xl lg:text-[3.4rem]">
-              Todo el control de tu institución en un solo lugar
+              Control de asistencia y gestión para tu institución
             </h1>
           </Reveal>
 

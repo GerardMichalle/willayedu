@@ -8,7 +8,7 @@ export function useTurnos<T extends HTMLElement>(total: number, ms: number | ((n
   const [vuelta, setVuelta] = useState(0)
   const [enVista, setEnVista] = useState(false)
   const [quieto, setQuieto] = useState(false)
-  const [calma] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [calma] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
     const nodo = caja.current

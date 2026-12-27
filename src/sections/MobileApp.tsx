@@ -209,7 +209,7 @@ function ScannerScreen() {
   const cajaRef = useRef<HTMLDivElement>(null)
   const [medida, setMedida] = useState({ escala: 262 / ESC_ANCHO, alto: 740 })
   // Con "reducir movimiento" la escena queda quieta: una credencial en el visor y la lista llena
-  const [quieto] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [quieto] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [turno, setTurno] = useState(quieto ? 0 : -1)
   const [destello, setDestello] = useState(false)
   const [lecturas, setLecturas] = useState(escAntes)
@@ -983,7 +983,7 @@ function DocScreen({ alOscuro }: ScreenProps) {
   const cajaRef = useRef<HTMLDivElement>(null)
   const [medida, setMedida] = useState({ escala: 262 / DOC_ANCHO, alto: 740 })
   // Con "reducir movimiento" queda quieta en la cámara, con la hoja encontrada
-  const [quieto] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [quieto] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [paso, setPaso] = useState(quieto ? P.fijada : 0)
 
   useLayoutEffect(() => {
@@ -1133,7 +1133,7 @@ function ComunicadosScreen() {
   const cajaRef = useRef<HTMLDivElement>(null)
   const [escala, setEscala] = useState(230 / COM_ANCHO)
   // Con "reducir movimiento" se ve la lista ya con el comunicado nuevo, sin la notificación
-  const [quieto] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [quieto] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [push, setPush] = useState(false)
   const [llego, setLlego] = useState(quieto)
 
@@ -1309,7 +1309,7 @@ function AcademyScreen() {
   const cursosRef = useRef<HTMLElement>(null)
   const [medida, setMedida] = useState({ escala: 262 / ACAD_ANCHO, alto: 740 })
   // Con "reducir movimiento" queda quieta en la portada, con la barra de avance ya llena
-  const [quieto] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [quieto] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [bajar, setBajar] = useState(false)
   const [distancia, setDistancia] = useState(0)
 

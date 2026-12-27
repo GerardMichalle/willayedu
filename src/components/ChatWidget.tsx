@@ -192,7 +192,7 @@ export default function ChatWidget() {
   const [hint, setHint] = useState(false)
   const [attention, setAttention] = useState(false)
   // En el celular espera a que pase la portada, para no tapar sus botones
-  const [asoma, setAsoma] = useState(() => window.innerWidth >= 640)
+  const [asoma, setAsoma] = useState(() => typeof window === 'undefined' || window.innerWidth >= 640)
   const [unread, setUnread] = useState(0)
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [typing, setTyping] = useState(false)

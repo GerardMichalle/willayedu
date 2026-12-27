@@ -69,8 +69,8 @@ const cargar = ({ tomas }: Funcion) => precargar(tomas ?? [])
 const ANGOSTO = '(max-width: 639px)'
 
 export default function EditorDemo() {
-  const [reducido] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [vertical, setVertical] = useState(() => window.matchMedia(ANGOSTO).matches)
+  const [reducido] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [vertical, setVertical] = useState(() => typeof window !== 'undefined' && window.matchMedia(ANGOSTO).matches)
   /** Función, toma por la que va y número de vez: cada vez es una grabación nueva que entra sobre la anterior */
   const [va, setVa] = useState({ n: 0, paso: 0, vez: 0 })
   const [previa, setPrevia] = useState<typeof va | null>(null)

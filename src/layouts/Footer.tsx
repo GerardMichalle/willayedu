@@ -5,6 +5,7 @@ import Container from '../components/Container'
 import Reveal from '../components/Reveal'
 import StoreBadges from '../components/StoreBadges'
 import { EMAIL, EMAIL_URL, INSTAGRAM_URL, NAV_LINKS, TIKTOK_URL, YOUTUBE_URL } from '../lib/constants'
+import { PAGINAS } from '../lib/paginas'
 
 const TikTokIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -12,11 +13,17 @@ const TikTokIcon = ({ className }: { className?: string }) => (
   </svg>
 )
 
+// En el inicio baja suave hasta la sección. En otra página la sección no está y el enlace ("/#seccion") lleva al inicio
 const scrollToSection = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+  const destino = document.querySelector(href)
+  if (!destino) return
   event.preventDefault()
-  document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  destino.scrollIntoView({ behavior: 'smooth', block: 'start' })
   window.history.replaceState(null, '', window.location.pathname + window.location.search)
 }
+
+// Las páginas de un tema, con enlaces de verdad para que Google las encuentre desde cualquier página
+const SOLUCIONES = PAGINAS.map((p) => ({ href: p.ruta, label: p.producto === 'editor' ? 'Editor PDF en línea' : p.etiqueta }))
 
 const InstagramIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className={className} aria-hidden="true">
@@ -37,7 +44,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-line bg-white">
       <Container className="py-14 max-sm:pb-36">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <Reveal className="flex flex-col gap-4">
             <Logo className="h-8 w-8" withWordmark />
             <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
@@ -81,10 +88,19 @@ export default function Footer() {
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={`/${link.href}`}
                 onClick={(event) => scrollToSection(event, link.href)}
                 className="text-sm text-ink-soft transition-colors hover:text-ink"
               >
+                {link.label}
+              </a>
+            ))}
+          </Reveal>
+
+          <Reveal delay={150} className="flex flex-col gap-3">
+            <span className="text-sm font-semibold text-ink">Soluciones</span>
+            {SOLUCIONES.map((link) => (
+              <a key={link.href} href={link.href} className="text-sm text-ink-soft transition-colors hover:text-ink">
                 {link.label}
               </a>
             ))}
