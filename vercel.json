@@ -3,6 +3,6 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/admin/encuesta", "destination": "/shell.html" }
+    { "source": "/admin/encuesta", "destination": "/shell" }
   ]
 }
