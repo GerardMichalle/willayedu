@@ -59,7 +59,7 @@ const faqs = [
   {
     question: '¿Willay Editor es gratis?',
     answer:
-      'Sí, funciona en el navegador sin instalar nada y descargas 5 documentos al mes sin marca de agua. Tus archivos no salen de tu equipo',
+      'Sí, funciona en el navegador sin instalar nada y descargas 7 documentos al mes sin marca de agua. Tus archivos no salen de tu equipo',
   },
   {
     question: '¿Cómo creo mi cuenta en Willay Academy?',

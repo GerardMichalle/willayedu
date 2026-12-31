@@ -343,7 +343,7 @@ export const PAGINAS: PaginaTema[] = [
       {
         pregunta: '¿Willay Editor es gratis?',
         respuesta:
-          'Sí, funciona en el navegador sin instalar nada y descargas 5 documentos al mes sin marca de agua. Tus archivos no salen de tu equipo',
+          'Sí, funciona en el navegador sin instalar nada y descargas 7 documentos al mes sin marca de agua. Tus archivos no salen de tu equipo',
       },
       {
         pregunta: '¿Necesito instalar algo?',

@@ -291,7 +291,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
       text: 'Willay Editor funciona en el navegador, sin instalar nada. Escribes trabajos en APA 7 con sus citas, corriges un PDF haciendo clic sobre el texto, lo firmas, comparas dos versiones, y también unes, proteges o comprimes archivos.',
     },
     {
-      text: 'Es gratis para empezar: 5 documentos al mes sin marca de agua. Y tus archivos no salen de tu equipo.',
+      text: 'Es gratis para empezar: 7 documentos al mes sin marca de agua. Y tus archivos no salen de tu equipo.',
       links: [{ label: 'Abrir el editor', href: EDITOR_URL, external: true }],
       quickReplies: [q('max', '¿Qué es Max AI?'), q('faq', 'Otra pregunta', 'Tengo otra pregunta')],
     },
