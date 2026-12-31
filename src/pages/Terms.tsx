@@ -131,6 +131,7 @@ export default function Terms() {
                   <li>El plan de pago Plus quita la marca de agua y el límite de documentos. Antes de pagar siempre ves el precio en soles (S/) y cuánto dura el plan.</li>
                   <li>El plan Plus se paga por adelantado, por un mes o por un año. No hay renovaciones ni cobros automáticos: al vencer, el editor vuelve al plan gratis.</li>
                   <li>Cuando confirmamos el pago, te enviamos un enlace que activa el plan en tu equipo. El enlace es personal: no lo compartas ni lo publiques.</li>
+                  <li>El código del editor se ofrece con licencia AGPL-3.0, que obliga a quien lo use en otro servicio a publicar también el suyo. Esa licencia no incluye el nombre Willay, su logotipo ni el personaje Max: no se pueden usar en otro producto ni para hacerse pasar por Willay.</li>
                   <li>Eres responsable de tener derecho a modificar los documentos que edites y de no usar el editor para falsificarlos.</li>
                 </ul>
               </section>
