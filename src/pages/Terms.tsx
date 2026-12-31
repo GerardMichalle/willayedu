@@ -128,7 +128,7 @@ export default function Terms() {
                 <h2 className="text-xl font-medium text-ink sm:text-2xl">5. Willay Editor</h2>
                 <ul className="mt-3 list-disc space-y-2 pl-5">
                   <li>Willay Editor (editor.willayedu.com) es un editor de PDF que se puede usar gratis y sin cuenta. El plan gratis incluye 5 documentos al mes sin marca; después sigue funcionando y los documentos nuevos llevan una marca de agua de Willay.</li>
-                  <li>El plan de pago Plus, cuando esté disponible, quita la marca de agua y el límite de documentos. Antes de pagar siempre ves el precio en soles (S/) y cuánto dura el plan.</li>
+                  <li>El plan de pago Plus quita la marca de agua y el límite de documentos. Antes de pagar siempre ves el precio en soles (S/) y cuánto dura el plan.</li>
                   <li>El plan Plus se paga por adelantado, por un mes o por un año. No hay renovaciones ni cobros automáticos: al vencer, el editor vuelve al plan gratis.</li>
                   <li>Cuando confirmamos el pago, te enviamos un enlace que activa el plan en tu equipo. El enlace es personal: no lo compartas ni lo publiques.</li>
                   <li>Eres responsable de tener derecho a modificar los documentos que edites y de no usar el editor para falsificarlos.</li>
