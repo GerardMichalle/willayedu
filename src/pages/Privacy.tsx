@@ -63,7 +63,7 @@ export default function Privacy() {
                       willaysoporte@gmail.com
                     </a>
                   </p>
-                  <p className="mt-2 text-ink-faint">Última actualización: 24 de diciembre de 2026</p>
+                  <p className="mt-2 text-ink-faint">Última actualización: 2 de enero de 2027</p>
                 </div>
               </div>
             </div>
@@ -272,8 +272,16 @@ export default function Privacy() {
                     <strong className="text-ink">Tu visita:</strong> como en cualquier sitio web,
                     el servidor que lo aloja (Vercel) recibe la dirección IP y datos técnicos de
                     tu visita, y las tipografías se cargan desde Google Fonts, que también recibe
-                    tu dirección IP. No usamos herramientas de analítica ni cookies de publicidad
-                    o de seguimiento.
+                    tu dirección IP. No usamos cookies de publicidad o de seguimiento.
+                  </li>
+                  <li>
+                    <strong className="text-ink">Estadísticas de visitas:</strong> usamos Vercel
+                    Web Analytics para saber cuántas personas visitan el sitio y qué páginas miran.
+                    Registra la página que visitas, el sitio desde el que llegaste, tu ubicación
+                    aproximada (país y ciudad) y el tipo de dispositivo, sistema y navegador. No
+                    usa cookies de terceros y no queda asociado a tu dirección IP ni a tu
+                    identidad: cada visita se reconoce con un código anónimo que se descarta a las
+                    24 horas.
                   </li>
                   <li>
                     <strong className="text-ink">Encuesta de experiencia:</strong> si decides
@@ -431,8 +439,8 @@ export default function Privacy() {
                       </tr>
                       <tr>
                         <td className="border-b border-line px-4 py-3 align-top">Vercel</td>
-                        <td className="border-b border-line px-4 py-3 align-top">Alojar las páginas de los sitios web y recibir las respuestas de la encuesta de este sitio</td>
-                        <td className="border-b border-line px-4 py-3 align-top">Dirección IP y datos técnicos de cada visita (registros de acceso estándar) y respuestas de la encuesta</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Alojar las páginas de los sitios web, recibir las respuestas de la encuesta de este sitio y contar sus visitas (Vercel Web Analytics)</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Dirección IP y datos técnicos de cada visita (registros de acceso estándar), respuestas de la encuesta y estadísticas anónimas de visitas</td>
                       </tr>
                       <tr>
                         <td className="border-b border-line px-4 py-3 align-top">Neon (base de datos en la nube)</td>
